@@ -89,12 +89,13 @@ jobs:
           username: ${{ secrets.COALA_WEB_FE_USERNAME }}
           key: ${{ secrets.COALA_WEB_FE_SSH_PRIVATE_KEY }}
           port: ${{ secrets.COALA_WEB_FE_PORT }}
+          envs: GIT_USERNAME,GIT_TOKEN
           script: |
             cd /home/ubuntu/coala-web-fe
             
             # GitHub 인증 정보 임시 설정
             git config --global credential.helper store
-            echo "https://${{ secrets.GIT_USERNAME }}:${{ secrets.GIT_TOKEN }}@github.com" > ~/.git-credentials
+            echo "https://${GIT_USERNAME}:${GIT_TOKEN}@github.com" > ~/.git-credentials
             
             # 코드 pull
             git pull origin main
@@ -102,6 +103,9 @@ jobs:
             # 보안을 위해 인증 정보 삭제
             rm -f ~/.git-credentials
             git config --global --unset credential.helper
+        env:
+          GIT_USERNAME: ${{ secrets.GIT_USERNAME }}
+          GIT_TOKEN: ${{ secrets.GIT_TOKEN }}
 
       # 5) nginx 재시작
       - name: Restart Nginx
