@@ -38,8 +38,8 @@
 
 ```bash
 # 저장소 클론
-git clone https://github.com/coala-jbnu/coala-homepage.git
-cd coala-homepage
+git clone https://github.com/COALA-jbnu/coala-web-fe.git
+cd coala-web-fe
 
 # 의존성 설치
 npm install
