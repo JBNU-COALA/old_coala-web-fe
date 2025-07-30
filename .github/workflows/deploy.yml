@@ -84,6 +84,9 @@ jobs:
       # 4) 업데이트 반영
       - name: Pull latest code on server
         uses: appleboy/ssh-action@v0.1.8
+        env:
+          GIT_USERNAME: ${{ secrets.GIT_USERNAME }}
+          GIT_TOKEN: ${{ secrets.GIT_TOKEN }}
         with:
           host: ${{ secrets.COALA_WEB_FE_HOST }}
           username: ${{ secrets.COALA_WEB_FE_USERNAME }}
@@ -92,6 +95,10 @@ jobs:
           envs: GIT_USERNAME,GIT_TOKEN
           script: |
             cd /home/ubuntu/coala-web-fe
+            
+            # 디버깅용 - 환경변수 확인
+            echo "GIT_USERNAME is: ${GIT_USERNAME}"
+            echo "GIT_TOKEN length: ${#GIT_TOKEN}"
             
             # GitHub 인증 정보 임시 설정
             git config --global credential.helper store
@@ -103,9 +110,6 @@ jobs:
             # 보안을 위해 인증 정보 삭제
             rm -f ~/.git-credentials
             git config --global --unset credential.helper
-        env:
-          GIT_USERNAME: ${{ secrets.GIT_USERNAME }}
-          GIT_TOKEN: ${{ secrets.GIT_TOKEN }}
 
       # 5) nginx 재시작
       - name: Restart Nginx
