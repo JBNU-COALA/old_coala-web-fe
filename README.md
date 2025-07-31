@@ -1,6 +1,6 @@
-# 🐨 COALA 공식 홈페이지
+# 🐨 Coala 공식 홈페이지
 
-> 전북대학교 컴퓨터인공지능학부 COALA 동아리 공식 웹사이트
+> 전북대학교 컴퓨터인공지능학부 Coala 동아리 공식 웹사이트
 
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fcoala.jbnu.ac.kr&style=for-the-badge)](https://coala.jbnu.ac.kr)
 [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
@@ -8,7 +8,7 @@
 
 ## 🌟 프로젝트 소개
 
-전북대학교 컴퓨터인공지능학부 COALA 동아리의 공식 홈페이지입니다. 동아리 소개, 활동 내역, 멤버 정보, 프로젝트 등을 소개하는 웹사이트입니다.
+전북대학교 컴퓨터인공지능학부 COALA 동아리의 공식 홈페이지입니다. 동아리 소개, 활동 내역, 프로젝트 등을 소개하는 웹사이트입니다.
 
 **🔗 웹사이트**: [coala.jbnu.ac.kr](https://coala.jbnu.ac.kr)
 
@@ -31,7 +31,7 @@
 ## 📦 설치 및 실행
 
 ### 필수 요구사항
-- Node.js (v14 이상)
+- Node.js (v18 이상)
 - npm 또는 yarn
 
 ### 로컬 개발 환경 설정
