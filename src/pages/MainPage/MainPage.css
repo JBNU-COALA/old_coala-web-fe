@@ -16,140 +16,13 @@ body {
   color: black;
 }
 
-/* Main Content */
 .main-content {
   padding: 50px 16px;
 }
 
-/* Introduce Section */
-.introduce-section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 20px 0;
-}
-
-.container-carrossel {
-  width: 25%;
-  height: 120px;
-  perspective: 1000px;
-  margin: 0 auto 2rem;
-}
-
-.carrossel {
-  --rotatey: 0;
-  width: 100%;
-  height: 100%;
-  position: relative;
-  transform: rotateY(var(--rotatey));
-  transform-style: preserve-3d;
-  cursor: grab;
-  user-select: none;
-  animation: rotateCarousel 120s linear infinite;
-}
-
-.carrossel-item {
-  --rotatey: 0;
-  --tz: 0px;
-  opacity: 0.5;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 5px;
-  transition: opacity 0.5s;
-  transform: rotateY(var(--rotatey)) translateZ(var(--tz));
-}
-
-.carrossel-item.active {
-  opacity: 1;
-}
-
-.carrossel-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.carrossel-item:hover {
-  opacity: 1;
-}
-
-@keyframes rotateCarousel {
-  from {
-    transform: rotateY(0deg);
-  }
-  to {
-    transform: rotateY(360deg);
-  }
-}
-
 /* ───────────────────────────────────────────── 
-   중간 소개 섹션 스타일
+   1) 이벤트 슬라이더 배너
 ───────────────────────────────────────────── */
-.mid-intro {
-  background: #ffffff;
-  max-width: 1000px;
-  margin: 0 auto 30px;
-  padding: 32px;
-  border-radius: 8px;
-  box-shadow: 0 5px 10px #a3c9b4;
-  margin-top: 50px;
-}
-
-.mid-intro-content h2 .highlight-co {
-  color: #4a785e; 
-}
-
-.mid-intro-content h2 .highlight-al {
-  color: #4a785e; 
-}
-.mid-intro-content h2 .highlight-a {
-  color: #4a785e; 
-}
-
-
-.mid-intro-content h2 {
-  margin: 0 0 13px;
-  font-size: 24px;
-  color: #000000;
-  text-align: center;
-}
-.mid-intro-content p {
-  margin: 0;
-  font-size: 16px;
-  color: #000000;
-  line-height: 1.6;
-  text-align: center;
-
-}
-
-/* Card Section */
-.card-section {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 16px;
-  margin-bottom: 32px;
-  padding: 20px 200px;
-
-}
-
-.card {
-  background: #ffffff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 16px;
-}
-
-.card-header h3 {
-  text-transform: capitalize;
-}
-
-.card-list li {
-  font-size: 14px;
-  margin: 4px 0;
-}
-
-
 .slider-container {
   position: relative;
   width: 100%;
@@ -159,7 +32,6 @@ body {
   align-items: center;
 }
 
-/* 좌우 버튼 */
 .slider-btn {
   background: rgba(0,0,0,0.1);
   border: none;
@@ -173,8 +45,6 @@ body {
 .slider-btn:hover {
   background: rgba(0,0,0,0.2);
 }
-.slider-btn.prev  { margin-right: 8px; }
-.slider-btn.next  { margin-left: 8px; }
 
 .slider {
   overflow: hidden;
@@ -184,43 +54,104 @@ body {
 
 .slider-track {
   display: flex;
-  height: 100%;              
+  width: 300%; /* slideImages.length × 100% */
   transition: transform 0.5s ease;
 }
 
 .slide {
   flex: 1 0 100%;
-  height: 200px; 
+  height: 200px;
   border-radius: 16px;
   overflow: hidden;
   position: relative;
 }
 
 .slide-image {
-  width: 100%;               
-  height: 100%;              
-  object-fit: cover;        
-  object-position: center;    
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 
-.slide.box-left   { background-color: #c5e1a5; }
-.slide.box-center { background-color: #aed581; }
-.slide.box-right  { background-color: #c5e1a5; }
+/* ───────────────────────────────────────────── 
+   2) 중간 소개 섹션
+───────────────────────────────────────────── */
+.mid-intro {
+  background: #fff;
+  max-width: 1000px;
+  margin: 0 auto 30px;
+  padding: 32px;
+  border-radius: 8px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
 
-/* 모바일 대응: 버튼을 더 작게 */
+.mid-intro-content h2 {
+  margin: 0 0 13px;
+  font-size: 24px;
+  text-align: center;
+}
+.highlight-co { color: #4a785e; }
+.highlight-al { color: #4a785e; }
+.highlight-a { color: #4a785e; }
+
+
+.mid-intro-content p {
+  margin: 0;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* ───────────────────────────────────────────── 
+   3) 카드 섹션
+───────────────────────────────────────────── */
+.card-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+  padding: 0 200px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.card-header h3 {
+  text-transform: capitalize;
+  font-weight: 500; 
+  text-align: center;
+}
+
+.card-list li {
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+
+.card.clickable {
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+.card.clickable:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* 모바일에서 버튼을 작게 */
 @media (max-width: 600px) {
   .slider-btn {
     width: 32px;
     height: 32px;
     font-size: 18px;
   }
-}
 
-/* 반응형 */
-@media screen and (min-width: 576px) {
-  .container-carrossel {
-    --widthItem: 250px;
-    --heightItem: 200px;
+    .card-section {
+    padding: 0 16px;     /* 좌우 패딩을 16px 로 줄임 */
+    margin-bottom: 24px; /* 아래 여백은 그대로 유지 */
+    grid-template-columns: 1fr; /* 한 줄에 하나씩 쌓이도록 */
   }
 }
+

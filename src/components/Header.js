@@ -1,21 +1,14 @@
-import React, { useState, useRef } from 'react';
+// src/components/Header/Header.js
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './Header.css';
 
 export default function Header() {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
-  const navRef  = useRef(null);
-  const authRef = useRef(null);
 
   const toggleMenu = () => {
-    const next = !isOpen;
-    setIsOpen(next);
-    // 짧은 delay 후 클래스 토글 (animate 등 CSS 활용 시)
-    setTimeout(() => {
-      navRef.current?.classList.toggle('show', next);
-      authRef.current?.classList.toggle('show', next);
-    }, 0);
+    setIsOpen(open => !open);
   };
 
   const navigateTo = (path) => {
@@ -28,6 +21,7 @@ export default function Header() {
       <div className="logo-area" onClick={() => navigateTo('/')}>
         COALA
       </div>
+
       <button
         className="menu-toggle"
         onClick={toggleMenu}
@@ -36,14 +30,14 @@ export default function Header() {
         ☰
       </button>
 
-      <nav ref={navRef} className={`nav ${isOpen ? 'show' : ''}`}>
+      <nav className={`nav ${isOpen ? 'open' : ''}`}>
         {[
-          { label: '소개',        to: '/introduce'      },
-          { label: '공지사항',    to: '/board/notice'   },
-          { label: '질답게시판',  to: '/board/qna'      },
-          { label: '자유게시판',  to: '/board/free'     },
-          { label: '게임',        to: '/game'           },
-          { label: '회원',        to: '/member'         },
+          { label: '소개',       to: '/introduce'    },
+          { label: '공지사항',   to: '/board/notice' },
+          { label: '질답게시판', to: '/board/qna'    },
+          { label: '자유게시판', to: '/board/free'   },
+          { label: '게임',       to: '/game'         },
+          { label: '회원',       to: '/member'       },
         ].map(({ label, to }) => (
           <Link
             key={to}
@@ -56,7 +50,7 @@ export default function Header() {
         ))}
       </nav>
 
-      <div ref={authRef} className={`auth ${isOpen ? 'show' : ''}`}>
+      <div className={`auth ${isOpen ? 'open' : ''}`}>
         <Link
           to="/login"
           className="link-button"
