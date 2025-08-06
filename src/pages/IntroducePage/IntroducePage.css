@@ -18,7 +18,7 @@
 /* 2) 기존 본문 컨텐츠 */
 .intro-content {
   max-width: 800px;
-  margin: -50px auto 60px;
+  margin: -60px auto 60px;
   background: #fff;
   border-radius: 12px;
   padding: 32px;
@@ -62,7 +62,7 @@
 ───────────────────────────────────────────── */
 .coala-section {
   max-width: 900px;
-  margin: 0 auto 60px;
+  margin: 60px auto 60px;
   background: #fff;
   padding: 32px;
   border-radius: 12px;
