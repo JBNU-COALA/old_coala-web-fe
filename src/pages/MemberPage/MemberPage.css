@@ -1,0 +1,127 @@
+/* light / 300 */
+@font-face {
+  font-family: 'Gmarket Sans';
+  font-style: normal;
+  font-weight: 300;
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');
+}
+/* regular / 500 */
+@font-face {
+  font-family: 'Gmarket Sans';
+  font-style: normal;
+  font-weight: 500;
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+}
+/* bold / 700 */
+@font-face {
+  font-family: 'Gmarket Sans';
+  font-style: normal;
+  font-weight: 700;
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+}
+
+body, .board-table th, .board-table td {
+  font-family: 'Gmarket Sans', sans-serif;
+}
+
+.board-page {
+  padding: 24px;
+  background: #FAFAFA;
+  font-family: 'GmarketSansMedium', sans-serif;
+}
+
+.board-table {
+  width: 100%;
+  background: #ffffff;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.board-table th,
+.board-table td {
+  border: none;
+  padding: 12px;
+  text-align: center;
+  font-weight: 300;
+}
+
+.board-table th {
+  background: #f0f4ea;
+  font-weight: 500;
+  border-bottom: 1px solid #97a39c69;
+}
+
+.board-table tr:last-child td {
+  border-bottom: 1px solid #97a39c69;
+}
+
+.title-cell {
+  cursor: pointer;
+  color: #333;
+  text-align: left;
+}
+.title-cell:hover {
+  text-decoration: underline;
+}
+
+.page-title {
+  margin-bottom: 16px;
+  padding: 0 300px; 
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.table-wrapper {
+  padding: 0 300px;     
+}
+
+.pagination-container {
+  position: relative;        
+  padding: 0 24px;           
+  box-sizing: border-box;
+  height: 60px;              
+}
+
+.pagination {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.page-btn {
+  min-width: 40px;
+  padding: 8px 12px;
+  background: #fff;
+  color: #4a785e;
+  border: 2px solid #4a785e;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.2s ease;
+}
+
+.page-btn:hover {
+  background: #4a785e8a;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.page-btn.active {
+  background: #4a785e;
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
