@@ -1,0 +1,415 @@
+{
+  "boards": [
+    { "id": "uuid-board-1", "title": "자유게시판", "description": "자유롭게 글을 작성할 수 있는 게시판", "postCount": 10 },
+    { "id": "uuid-board-2", "title": "공지게시판", "description": "공지사항 전용 게시판", "postCount": 10 },
+    { "id": "uuid-board-3", "title": "질답게시판", "description": "질문과 답변을 주고받는 게시판", "postCount": 10 }
+  ],
+  "posts": [
+    {
+      "id": "uuid-post-1",
+      "boardId": "uuid-board-1",
+      "title": "자유게시판 샘플 글 1",
+      "content": "<p>자유게시판 테스트용 게시글 본문입니다. 여러 줄과 <strong>HTML</strong> 포함 가능.</p>",
+      "author": "홍길동",
+      "viewCount": 123,
+      "commentCount": 3,
+      "tags": ["일상","테스트"],
+      "createdAt": "2025-08-01T09:00:00Z"
+    },
+    {
+      "id": "uuid-post-2",
+      "boardId": "uuid-board-1",
+      "title": "자유게시판 샘플 글 2",
+      "content": "<p>두번째 샘플 글입니다. 이미지나 코드도 넣어보세요.</p>",
+      "author": "김철수",
+      "viewCount": 87,
+      "commentCount": 1,
+      "tags": ["공지아님"],
+      "createdAt": "2025-07-28T12:30:00Z"
+    },
+    {
+      "id": "uuid-post-3",
+      "boardId": "uuid-board-1",
+      "title": "오늘의 개발 회고",
+      "content": "<p>오늘은 리액트 훅을 정리했습니다. useEffect와 의존성에 주의하세요.</p>",
+      "author": "이영희",
+      "viewCount": 45,
+      "commentCount": 0,
+      "tags": ["개발","회고"],
+      "createdAt": "2025-07-25T18:10:00Z"
+    },
+    {
+      "id": "uuid-post-4",
+      "boardId": "uuid-board-1",
+      "title": "스터디 멤버 모집합니다",
+      "content": "<p>알고리즘 스터디 같이하실 분 모집합니다. 주 2회 오프라인 모임 예정.</p>",
+      "author": "박지민",
+      "viewCount": 210,
+      "commentCount": 5,
+      "tags": ["스터디","모집"],
+      "createdAt": "2025-07-20T08:00:00Z"
+    },
+    {
+      "id": "uuid-post-5",
+      "boardId": "uuid-board-1",
+      "title": "React vs Vue 간단 비교",
+      "content": "<p>두 프레임워크의 장단점을 간단히 비교해봤습니다.</p>",
+      "author": "김수현",
+      "viewCount": 67,
+      "commentCount": 2,
+      "tags": ["웹","리액트"],
+      "createdAt": "2025-06-18T14:00:00Z"
+    },
+    {
+      "id": "uuid-post-6",
+      "boardId": "uuid-board-1",
+      "title": "주말에 뭐하시나요?",
+      "content": "<p>주말 계획 공유해주세요 :)</p>",
+      "author": "최은지",
+      "viewCount": 15,
+      "commentCount": 0,
+      "tags": ["일상"],
+      "createdAt": "2025-05-30T07:40:00Z"
+    },
+    {
+      "id": "uuid-post-7",
+      "boardId": "uuid-board-1",
+      "title": "내가 좋아하는 개발 도구",
+      "content": "<p>VSCode, Prettier, ESLint를 추천합니다.</p>",
+      "author": "박성호",
+      "viewCount": 202,
+      "commentCount": 4,
+      "tags": ["도구","추천"],
+      "createdAt": "2025-05-10T11:11:00Z"
+    },
+    {
+      "id": "uuid-post-8",
+      "boardId": "uuid-board-1",
+      "title": "코딩 대회 후기",
+      "content": "<p>지난주 코딩 대회에서 겪은 에피소드 공유합니다.</p>",
+      "author": "정유진",
+      "viewCount": 98,
+      "commentCount": 1,
+      "tags": ["대회"],
+      "createdAt": "2025-04-01T22:00:00Z"
+    },
+    {
+      "id": "uuid-post-9",
+      "boardId": "uuid-board-1",
+      "title": "프로젝트 아이디어 교환",
+      "content": "<p>작은 팀 프로젝트 아이디어를 찾고 있어요.</p>",
+      "author": "이준호",
+      "viewCount": 54,
+      "commentCount": 0,
+      "tags": ["프로젝트"],
+      "createdAt": "2025-03-11T10:00:00Z"
+    },
+    {
+      "id": "uuid-post-10",
+      "boardId": "uuid-board-1",
+      "title": "프론트엔드 공부법",
+      "content": "<p>제가 사용한 공부법과 참고 자료 공유합니다.</p>",
+      "author": "오세훈",
+      "viewCount": 134,
+      "commentCount": 2,
+      "tags": ["공부","팁"],
+      "createdAt": "2025-02-20T09:30:00Z"
+    },
+
+    {
+      "id": "uuid-post-11",
+      "boardId": "uuid-board-2",
+      "title": "사이트 점검 안내 (예정)",
+      "content": "<p>8월 20일 02:00~04:00 사이 점검이 예정되어 있습니다.</p>",
+      "author": "관리자",
+      "viewCount": 540,
+      "commentCount": 3,
+      "tags": ["공지","점검"],
+      "createdAt": "2025-08-10T08:00:00Z"
+    },
+    {
+      "id": "uuid-post-12",
+      "boardId": "uuid-board-2",
+      "title": "서비스 업데이트 공지",
+      "content": "<p>새로운 기능이 추가되었습니다. 자세한 내용은 변경 로그를 확인하세요.</p>",
+      "author": "관리자",
+      "viewCount": 412,
+      "commentCount": 4,
+      "tags": ["업데이트"],
+      "createdAt": "2025-07-01T09:00:00Z"
+    },
+    {
+      "id": "uuid-post-13",
+      "boardId": "uuid-board-2",
+      "title": "행사 안내: 오프라인 밋업",
+      "content": "<p>다음 달 5일에 오프라인 밋업을 진행합니다. 참가 신청은 링크에서.</p>",
+      "author": "홍길동",
+      "viewCount": 290,
+      "commentCount": 2,
+      "tags": ["행사"],
+      "createdAt": "2025-06-15T10:00:00Z"
+    },
+    {
+      "id": "uuid-post-14",
+      "boardId": "uuid-board-2",
+      "title": "채용 공고 (인턴)",
+      "content": "<p>인턴 채용을 진행합니다. 관심있는 분들은 이력서를 보내주세요.</p>",
+      "author": "HR팀",
+      "viewCount": 181,
+      "commentCount": 6,
+      "tags": ["채용"],
+      "createdAt": "2025-05-03T09:00:00Z"
+    },
+    {
+      "id": "uuid-post-15",
+      "boardId": "uuid-board-2",
+      "title": "정책 변경 안내",
+      "content": "<p>이용 약관 및 개인정보 처리방침이 일부 변경되었습니다.</p>",
+      "author": "관리자",
+      "viewCount": 99,
+      "commentCount": 1,
+      "tags": ["정책"],
+      "createdAt": "2025-04-12T12:00:00Z"
+    },
+    {
+      "id": "uuid-post-16",
+      "boardId": "uuid-board-2",
+      "title": "서버 유지보수 완료",
+      "content": "<p>오늘 새벽 서버 유지보수가 성공적으로 완료되었습니다.</p>",
+      "author": "관리자",
+      "viewCount": 77,
+      "commentCount": 0,
+      "tags": ["점검"],
+      "createdAt": "2025-03-01T03:30:00Z"
+    },
+    {
+      "id": "uuid-post-17",
+      "boardId": "uuid-board-2",
+      "title": "보안 공지",
+      "content": "<p>비밀번호 변경을 권장드립니다.</p>",
+      "author": "보안팀",
+      "viewCount": 220,
+      "commentCount": 2,
+      "tags": ["보안"],
+      "createdAt": "2025-02-14T08:00:00Z"
+    },
+    {
+      "id": "uuid-post-18",
+      "boardId": "uuid-board-2",
+      "title": "이벤트 당첨자 발표",
+      "content": "<p>최근 이벤트 당첨자 명단을 발표합니다. 축하드립니다!</p>",
+      "author": "관리자",
+      "viewCount": 333,
+      "commentCount": 5,
+      "tags": ["이벤트"],
+      "createdAt": "2025-01-25T10:00:00Z"
+    },
+    {
+      "id": "uuid-post-19",
+      "boardId": "uuid-board-2",
+      "title": "긴급 공지: 서비스 이용 불가",
+      "content": "<p>일시적으로 서비스 접속이 원활하지 않습니다. 빠르게 복구 중입니다.</p>",
+      "author": "운영팀",
+      "viewCount": 890,
+      "commentCount": 12,
+      "tags": ["긴급"],
+      "createdAt": "2024-12-31T23:50:00Z"
+    },
+    {
+      "id": "uuid-post-20",
+      "boardId": "uuid-board-2",
+      "title": "연말 결산 리포트 공유",
+      "content": "<p>올해 주요 활동 및 통계를 공유합니다.</p>",
+      "author": "관리자",
+      "viewCount": 145,
+      "commentCount": 1,
+      "tags": ["리포트"],
+      "createdAt": "2024-12-20T09:00:00Z"
+    },
+
+    {
+      "id": "uuid-post-21",
+      "boardId": "uuid-board-3",
+      "title": "질문: React 상태관리 추천",
+      "content": "<p>작은 프로젝트에서 사용할 상태관리 라이브러리 추천 부탁드립니다.</p>",
+      "author": "김영수",
+      "viewCount": 65,
+      "commentCount": 4,
+      "tags": ["React","질문"],
+      "createdAt": "2025-08-05T13:20:00Z"
+    },
+    {
+      "id": "uuid-post-22",
+      "boardId": "uuid-board-3",
+      "title": "질문: JWT 인증 흐름",
+      "content": "<p>토큰 갱신과 관련된 베스트 프랙티스가 궁금합니다.</p>",
+      "author": "이민지",
+      "viewCount": 120,
+      "commentCount": 6,
+      "tags": ["인증","보안"],
+      "createdAt": "2025-07-22T16:10:00Z"
+    },
+    {
+      "id": "uuid-post-23",
+      "boardId": "uuid-board-3",
+      "title": "질문: 효율적인 알고리즘 공부법",
+      "content": "<p>효율적으로 알고리즘을 연습하는 팁을 나눠주세요.</p>",
+      "author": "박현수",
+      "viewCount": 78,
+      "commentCount": 3,
+      "tags": ["알고리즘"],
+      "createdAt": "2025-06-30T11:00:00Z"
+    },
+    {
+      "id": "uuid-post-24",
+      "boardId": "uuid-board-3",
+      "title": "질문: SQL vs NoSQL 선택 기준",
+      "content": "<p>서비스 초기 설계에서 어떤 기준으로 선택하시나요?</p>",
+      "author": "최유리",
+      "viewCount": 32,
+      "commentCount": 0,
+      "tags": ["데이터베이스"],
+      "createdAt": "2025-05-21T09:45:00Z"
+    },
+    {
+      "id": "uuid-post-25",
+      "boardId": "uuid-board-3",
+      "title": "질문: 테스트 커버리지 목표",
+      "content": "<p>프로젝트에 권장되는 테스트 커버리지 비율이 있나요?</p>",
+      "author": "권민호",
+      "viewCount": 28,
+      "commentCount": 0,
+      "tags": ["테스트"],
+      "createdAt": "2025-04-10T10:00:00Z"
+    },
+    {
+      "id": "uuid-post-26",
+      "boardId": "uuid-board-3",
+      "title": "질문: 배포 자동화 도구 추천",
+      "content": "<p>CI/CD 툴로 무엇을 쓰시나요? 장단점 공유 부탁드립니다.</p>",
+      "author": "신다은",
+      "viewCount": 91,
+      "commentCount": 2,
+      "tags": ["CI/CD"],
+      "createdAt": "2025-03-18T14:20:00Z"
+    },
+    {
+      "id": "uuid-post-27",
+      "boardId": "uuid-board-3",
+      "title": "질문: 대량 데이터 처리 팁",
+      "content": "<p>데이터 파이프라인 효율화 방법을 공유해주세요.</p>",
+      "author": "오민준",
+      "viewCount": 47,
+      "commentCount": 1,
+      "tags": ["데이터"],
+      "createdAt": "2025-02-01T09:30:00Z"
+    },
+    {
+      "id": "uuid-post-28",
+      "boardId": "uuid-board-3",
+      "title": "질문: 비동기 처리 에러 핸들링",
+      "content": "<p>Promise / async-await 에서 안전하게 에러를 처리하는 방법이 궁금합니다.</p>",
+      "author": "한별",
+      "viewCount": 59,
+      "commentCount": 0,
+      "tags": ["비동기"],
+      "createdAt": "2025-01-05T20:00:00Z"
+    },
+    {
+      "id": "uuid-post-29",
+      "boardId": "uuid-board-3",
+      "title": "질문: Docker로 로컬 개발 환경 구성",
+      "content": "<p>개발 환경을 Docker로 통일하려는데 주의할 점이 있을까요?</p>",
+      "author": "김도현",
+      "viewCount": 36,
+      "commentCount": 2,
+      "tags": ["Docker"],
+      "createdAt": "2024-12-02T15:10:00Z"
+    },
+    {
+      "id": "uuid-post-30",
+      "boardId": "uuid-board-3",
+      "title": "질문: 코드 리뷰 체크리스트",
+      "content": "<p>효율적인 코드 리뷰를 위한 체크리스트를 공유해주세요.</p>",
+      "author": "이서연",
+      "viewCount": 49,
+      "commentCount": 3,
+      "tags": ["코드리뷰"],
+      "createdAt": "2024-11-11T11:11:00Z"
+    }
+  ],
+
+  "comments": [
+    { "id": "uuid-comment-1", "postId": "uuid-post-1", "content": "좋은 글 감사합니다!", "author": "김철수", "parentId": null, "createdAt": "2025-08-02T10:00:00Z" },
+    { "id": "uuid-comment-2", "postId": "uuid-post-1", "content": "참고하겠습니다.", "author": "이영희", "parentId": null, "createdAt": "2025-08-02T11:10:00Z" },
+    { "id": "uuid-comment-3", "postId": "uuid-post-1", "content": "질문 하나만 더...", "author": "박지민", "parentId": null, "createdAt": "2025-08-02T12:00:00Z" },
+    { "id": "uuid-comment-4", "postId": "uuid-post-1", "content": "답글: 어떤 부분이 궁금하세요?", "author": "홍길동", "parentId": "uuid-comment-3", "createdAt": "2025-08-02T12:30:00Z" },
+
+    { "id": "uuid-comment-5", "postId": "uuid-post-2", "content": "유용한 정보네요.", "author": "최은지", "parentId": null, "createdAt": "2025-07-29T08:00:00Z" },
+
+    { "id": "uuid-comment-6", "postId": "uuid-post-4", "content": "스터디 참여하고 싶습니다.", "author": "김영수", "parentId": null, "createdAt": "2025-07-21T09:00:00Z" },
+    { "id": "uuid-comment-7", "postId": "uuid-post-4", "content": "참여하겠습니다!", "author": "이민지", "parentId": null, "createdAt": "2025-07-21T09:12:00Z" },
+    { "id": "uuid-comment-8", "postId": "uuid-post-4", "content": "답글: 시간대는 어떻게 되나요?", "author": "박지후", "parentId": "uuid-comment-6", "createdAt": "2025-07-21T09:30:00Z" },
+    { "id": "uuid-comment-9", "postId": "uuid-post-4", "content": "오프라인이면 장소가 어디인가요?", "author": "정유진", "parentId": null, "createdAt": "2025-07-21T10:00:00Z" },
+
+    { "id": "uuid-comment-10", "postId": "uuid-post-7", "content": "저도 VSCode를 메인 에디터로 사용합니다.", "author": "권민호", "parentId": null, "createdAt": "2025-05-11T08:00:00Z" },
+    { "id": "uuid-comment-11", "postId": "uuid-post-7", "content": "추천 감사해요!", "author": "오세훈", "parentId": "uuid-comment-10", "createdAt": "2025-05-11T08:20:00Z" },
+
+    { "id": "uuid-comment-12", "postId": "uuid-post-11", "content": "점검 시간에 접속이 안되면 알림 주세요.", "author": "사용자A", "parentId": null, "createdAt": "2025-08-11T01:00:00Z" },
+    { "id": "uuid-comment-13", "postId": "uuid-post-11", "content": "점검 공지 감사합니다.", "author": "사용자B", "parentId": null, "createdAt": "2025-08-11T02:00:00Z" },
+    { "id": "uuid-comment-14", "postId": "uuid-post-11", "content": "점검 후 이상 있으면 알려주세요.", "author": "관리자", "parentId": null, "createdAt": "2025-08-11T03:00:00Z" },
+
+    { "id": "uuid-comment-15", "postId": "uuid-post-12", "content": "업데이트 고생하셨습니다.", "author": "이준호", "parentId": null, "createdAt": "2025-07-02T09:10:00Z" },
+    { "id": "uuid-comment-16", "postId": "uuid-post-12", "content": "변경 로그 링크가 어디죠?", "author": "권민호", "parentId": null, "createdAt": "2025-07-02T09:30:00Z" },
+    { "id": "uuid-comment-17", "postId": "uuid-post-12", "content": "링크: https://example.com/changelog", "author": "관리자", "parentId": "uuid-comment-16", "createdAt": "2025-07-02T09:50:00Z" },
+
+    { "id": "uuid-comment-18", "postId": "uuid-post-14", "content": "채용 정보 감사합니다.", "author": "이영희", "parentId": null, "createdAt": "2025-05-04T10:00:00Z" },
+    { "id": "uuid-comment-19", "postId": "uuid-post-14", "content": "이력서는 어디로 보내나요?", "author": "지원자A", "parentId": null, "createdAt": "2025-05-04T10:30:00Z" },
+    { "id": "uuid-comment-20", "postId": "uuid-post-14", "content": "메일: hr@example.com", "author": "HR팀", "parentId": "uuid-comment-19", "createdAt": "2025-05-04T10:40:00Z" },
+
+    { "id": "uuid-comment-21", "postId": "uuid-post-19", "content": "지금 접속 잘 됩니다 (복구됨).", "author": "사용자C", "parentId": null, "createdAt": "2025-01-01T00:20:00Z" },
+    { "id": "uuid-comment-22", "postId": "uuid-post-19", "content": "감사합니다.", "author": "관리자", "parentId": "uuid-comment-21", "createdAt": "2025-01-01T00:30:00Z" },
+    { "id": "uuid-comment-23", "postId": "uuid-post-19", "content": "복구되었나요?", "author": "사용자D", "parentId": null, "createdAt": "2025-01-01T00:05:00Z" },
+
+    { "id": "uuid-comment-24", "postId": "uuid-post-21", "content": "리덕스, Recoil 둘 다 장단점이 있습니다.", "author": "전수민", "parentId": null, "createdAt": "2025-08-06T09:00:00Z" },
+    { "id": "uuid-comment-25", "postId": "uuid-post-21", "content": "작은 프로젝트면 Context + useReducer도 괜찮습니다.", "author": "김철수", "parentId": null, "createdAt": "2025-08-06T10:00:00Z" },
+    { "id": "uuid-comment-26", "postId": "uuid-post-21", "content": "답글: Recoil 써본 사람 있나요?", "author": "한별", "parentId": "uuid-comment-24", "createdAt": "2025-08-06T11:00:00Z" },
+
+    { "id": "uuid-comment-27", "postId": "uuid-post-22", "content": "JWT 만으로는 단점이 있습니다. Refresh token을 사용하세요.", "author": "보안팀", "parentId": null, "createdAt": "2025-07-23T07:30:00Z" },
+    { "id": "uuid-comment-28", "postId": "uuid-post-22", "content": "예시 코드 공유 부탁드립니다.", "author": "사용자E", "parentId": null, "createdAt": "2025-07-23T08:00:00Z" },
+    { "id": "uuid-comment-29", "postId": "uuid-post-22", "content": "답글: repo 링크 보냈습니다.", "author": "이민지", "parentId": "uuid-comment-28", "createdAt": "2025-07-23T08:20:00Z" },
+
+    { "id": "uuid-comment-30", "postId": "uuid-post-23", "content": "매일 1문제씩 풀어보세요.", "author": "알고리즘러", "parentId": null, "createdAt": "2025-07-01T12:00:00Z" },
+    { "id": "uuid-comment-31", "postId": "uuid-post-23", "content": "자료구조 기본을 먼저 다지세요.", "author": "멘토A", "parentId": null, "createdAt": "2025-07-01T12:30:00Z" },
+
+    { "id": "uuid-comment-32", "postId": "uuid-post-26", "content": "GitHub Actions 추천합니다.", "author": "운영팀", "parentId": null, "createdAt": "2025-03-19T07:00:00Z" },
+    { "id": "uuid-comment-33", "postId": "uuid-post-26", "content": "Jenkins 사용 중인데 설정이 복잡하긴 해요.", "author": "관리자", "parentId": null, "createdAt": "2025-03-19T07:30:00Z" },
+
+    { "id": "uuid-comment-34", "postId": "uuid-post-29", "content": "Docker 파일 예시 공유부탁드립니다.", "author": "사용자F", "parentId": null, "createdAt": "2024-12-03T09:00:00Z" },
+    { "id": "uuid-comment-35", "postId": "uuid-post-29", "content": "답글: docker-compose 예시 추가했습니다.", "author": "김도현", "parentId": "uuid-comment-34", "createdAt": "2024-12-03T09:30:00Z" },
+
+    { "id": "uuid-comment-36", "postId": "uuid-post-30", "content": "코드 리뷰 체크리스트 공유 감사합니다.", "author": "박현수", "parentId": null, "createdAt": "2024-11-12T10:00:00Z" },
+    { "id": "uuid-comment-37", "postId": "uuid-post-30", "content": "PR 템플릿이 있으면 좋습니다.", "author": "조민지", "parentId": null, "createdAt": "2024-11-12T11:00:00Z" },
+
+    { "id": "uuid-comment-38", "postId": "uuid-post-18", "content": "당첨 축하드립니다!", "author": "사용자G", "parentId": null, "createdAt": "2025-01-26T12:00:00Z" },
+    { "id": "uuid-comment-39", "postId": "uuid-post-18", "content": "답글: 감사합니다.", "author": "관리자", "parentId": "uuid-comment-38", "createdAt": "2025-01-26T12:10:00Z" },
+
+    { "id": "uuid-comment-40", "postId": "uuid-post-8", "content": "대회 후기 재미있네요.", "author": "사용자H", "parentId": null, "createdAt": "2025-04-02T08:20:00Z" },
+
+    { "id": "uuid-comment-41", "postId": "uuid-post-5", "content": "Vue 경험도 공유해주실 수 있나요?", "author": "유저1", "parentId": null, "createdAt": "2025-06-19T09:00:00Z" },
+    { "id": "uuid-comment-42", "postId": "uuid-post-5", "content": "답글: Vue는 가벼운 프로젝트에 좋아요.", "author": "김수현", "parentId": "uuid-comment-41", "createdAt": "2025-06-19T09:30:00Z" },
+
+    { "id": "uuid-comment-43", "postId": "uuid-post-16", "content": "유지보수 수고하셨습니다.", "author": "사용자I", "parentId": null, "createdAt": "2025-03-01T05:00:00Z" },
+
+    { "id": "uuid-comment-44", "postId": "uuid-post-13", "content": "밋업 일정 시간대를 알려주세요.", "author": "사용자J", "parentId": null, "createdAt": "2025-06-16T07:00:00Z" },
+    { "id": "uuid-comment-45", "postId": "uuid-post-13", "content": "답글: 오후 2시~4시 예정입니다.", "author": "홍길동", "parentId": "uuid-comment-44", "createdAt": "2025-06-16T07:10:00Z" },
+
+    { "id": "uuid-comment-46", "postId": "uuid-post-19", "content": "긴급 공지 잘 확인했습니다.", "author": "사용자K", "parentId": null, "createdAt": "2025-01-01T01:00:00Z" },
+    { "id": "uuid-comment-47", "postId": "uuid-post-19", "content": "복구 상황 자세히 알려주세요.", "author": "사용자L", "parentId": null, "createdAt": "2025-01-01T01:30:00Z" },
+
+    { "id": "uuid-comment-48", "postId": "uuid-post-24", "content": "저는 초기에는 SQL을 추천합니다.", "author": "데이터엔지니어", "parentId": null, "createdAt": "2025-05-22T09:00:00Z" },
+    { "id": "uuid-comment-49", "postId": "uuid-post-24", "content": "NoSQL은 스케일이 필요할 때 유리합니다.", "author": "사용자M", "parentId": null, "createdAt": "2025-05-22T10:00:00Z" },
+
+    { "id": "uuid-comment-50", "postId": "uuid-post-27", "content": "대량 데이터 처리 관련 논문 링크 공유 부탁드립니다.", "author": "연구원", "parentId": null, "createdAt": "2025-02-02T09:00:00Z" }
+  ]
+}

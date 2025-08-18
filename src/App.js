@@ -7,7 +7,10 @@ import MainPage       from "./pages/MainPage/MainPage";
 import AuthPage       from "./pages/AuthPage/AuthPage";
 import IntroducePage  from "./pages/IntroducePage/IntroducePage";
 import BoardPage      from "./pages/BoardPage/BoardPage";
-import ArticleDetail  from "./pages/BoardPage/ArticleDetail";
+import ArticleDetail  from "./pages/BoardPage/ArticleDetail"; // 기존 위치 사용 중이면 유지
+import WritePostPage  from "./pages/WritePostPage/WritePostPage"; // 새로 추가한 페이지
+// import EditPostPage from "./pages/EditPostPage/EditPostPage"; // 선택: 별도 편집 페이지가 있다면 import
+
 import GamePage       from "./pages/GamePage/GamePage";
 import MemberPage     from "./pages/MemberPage/MemberPage";
 
@@ -24,8 +27,10 @@ export default function App() {
 
         <Route path="/introduce" element={<IntroducePage />} />
 
-        <Route path="/board/:board"     element={<BoardPage />} />
-        <Route path="/board/:board/:id" element={<ArticleDetail />} />
+        <Route path="/board/:board"           element={<BoardPage />} />
+        <Route path="/board/:board/write"     element={<WritePostPage />} />
+        <Route path="/board/:board/edit/:id"  element={<WritePostPage />} /> {/* 또는 EditPostPage */}
+        <Route path="/board/:board/:id"       element={<ArticleDetail />} />
 
         <Route path="/game"   element={<GamePage />} />
         <Route path="/member" element={<MemberPage />} />

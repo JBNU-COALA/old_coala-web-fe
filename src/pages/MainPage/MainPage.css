@@ -30,6 +30,7 @@ body {
   margin: 0 auto 40px;
   display: flex;
   align-items: center;
+  gap: 5px; 
 }
 
 .slider-btn {
@@ -54,25 +55,29 @@ body {
 
 .slider-track {
   display: flex;
-  width: 300%; /* slideImages.length × 100% */
   transition: transform 0.5s ease;
 }
 
+/* 각 슬라이드가 보이는 영역(= .slider) 너비 만큼 가지게 함 */
 .slide {
-  flex: 1 0 100%;
+  flex: 0 0 auto;
+  min-width: 100%;
   height: 200px;
   border-radius: 16px;
   overflow: hidden;
-  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: inherit;
 }
-
 .slide-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  object-fit: cover;            
+  object-position: center;     
   display: block;
 }
+
 
 /* ───────────────────────────────────────────── 
    2) 중간 소개 섹션
@@ -126,10 +131,109 @@ body {
   text-align: center;
 }
 
-.card-list li {
-  font-size: 14px;
-  margin: 4px 0;
+/* ------------------ 추가 스타일 (MainPage) ------------------ */
+/* 카드 내부 게시글 리스트(서버에서 불러온 글) */
+.card-list { margin-top: 12px; }
+.card-list ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.card-post {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: background 0.15s, transform 0.08s, box-shadow 0.12s;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+.card-post:hover {
+  background: #f6fbf7;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(74,120,94,0.06);
+}
+
+/* 제목 / 메타 영역 */
+.post-title {
+  font-weight: 600;
+  color: #18231a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+  max-width: calc(100% - 110px); /* 메타 영역을 위한 여유 */
+}
+.post-meta {
+  color: #777;
+  font-size: 12px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  margin-left: 12px;
+}
+
+/* 카드 헤더의 '더보기' 링크(작게 표시) */
+.card-header { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.card-header .card-link {
+  font-size: 13px;
+  color: #4a785e;
+  cursor: pointer;
+}
+.card-header .card-link:hover { text-decoration: underline; }
+
+/* 로딩 / 에러 / 빈 상태 메시지 */
+.card-loading, .card-empty, .card-error {
+  color: #666;
+  padding: 8px 0;
+  font-size: 13px;
+}
+
+/* 카드 전체 클릭(헤더로 이동)일 때 시각적 포커스 표시 */
+.card.clickable:focus-within,
+.card.clickable:focus {
+  outline: 3px solid rgba(74,120,94,0.12);
+  box-shadow: 0 8px 20px rgba(74,120,94,0.06);
+}
+
+/* 슬라이더 버튼 개선 (접근성/포지션) */
+.slider-container .slider-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(0,0,0,0.35);
+  border: none;
+}
+.slider-container .slider-btn:focus {
+  outline: 3px solid rgba(74,120,94,0.2);
+  box-shadow: 0 6px 14px rgba(74,120,94,0.12);
+}
+
+/* 슬라이더 닷(옵션): 필요하면 하단에 dots 추가 가능 */
+.slider-dots {
+  display:flex;
+  gap:6px;
+  justify-content:center;
+  margin-top:8px;
+}
+.slider-dots button {
+  width:9px; height:9px; border-radius:50%;
+  background:#ddd; border:none; padding:0; cursor:pointer;
+}
+.slider-dots button.active { background:#4a785e; transform:scale(1.05); }
+
+/* 반응형: 카드 내 텍스트 잘림 방지 & 레이아웃 보정 */
+@media (max-width: 900px) {
+  .card { padding: 12px; }
+  .post-title { max-width: calc(100% - 90px); }
+  .card-section { padding: 0 40px; }
+}
+@media (max-width: 600px) {
+  .card-section { padding: 0 16px; grid-template-columns: 1fr; }
+  .post-meta { display:none; } /* 모바일에선 메타 숨김 (공간 확보) */
+  .card-post { padding: 10px; }
+  .slider { border-radius: 12px; }
+}
+
 
 
 .card.clickable {

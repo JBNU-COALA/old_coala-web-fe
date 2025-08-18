@@ -1,12 +1,18 @@
+/* src/pages/ArticleDetail/ArticleDetail.css */
+
+/* 기본 컨테이너 */
 .article-detail {
   max-width: 800px;
   margin: 40px auto;
   padding: 0 16px;
   font-family: 'GmarketSansMedium', sans-serif;
+  color: #222;
+  box-sizing: border-box;
 }
 
+/* 헤더 / 메타 */
 .detail-header {
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #eee;
   padding-bottom: 16px;
   margin-bottom: 24px;
 }
@@ -14,6 +20,8 @@
 .detail-title {
   font-size: 28px;
   margin: 0 0 8px;
+  line-height: 1.2;
+  color: #1f2b24;
 }
 
 .detail-meta {
@@ -24,10 +32,12 @@
   color: #666;
 }
 
+/* 본문 */
 .detail-content .content-body {
-  line-height: 1.6;
+  line-height: 1.7;
   color: #333;
   margin-bottom: 32px;
+  word-break: break-word;
 }
 
 /* 버튼 그룹 */
@@ -38,29 +48,30 @@
   margin-bottom: 40px;
 }
 
-/* 공통 버튼 스타일 */
+/* 공통 버튼 스타일 (재사용) */
 .btn {
   padding: 8px 16px;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 14px;
   cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
+  transition: background 0.18s, opacity 0.12s, transform 0.08s;
+  font-weight: 700;
+  box-sizing: border-box;
 }
 
-.btn:hover {
-  opacity: 0.9;
-}
+.btn:hover { opacity: 0.95; transform: translateY(-1px); }
 
 .btn.primary {
-  background: linear-gradient(to right, #4a785e, #f0f0b0);
-  color: white;
+  background: linear-gradient(90deg, #4a785e 0%, #3f6b54 100%);
+  color: #fff;
   border: none;
+  box-shadow: 0 6px 14px rgba(74,120,94,0.12);
 }
 
 .btn.outline {
-  background: white;
+  background: #fff;
   color: #4a785e;
-  border: 1px solid #4a785e;
+  border: 2px solid #4a785e;
 }
 
 /* 에러 메시지 */
@@ -68,4 +79,178 @@
   color: #c00;
   text-align: center;
   padding: 20px;
+}
+
+/* ---------------- Comments Section ---------------- */
+.comments-section {
+  margin-top: 28px;
+}
+
+/* 제목 */
+.comments-section h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: #223;
+}
+
+/* comment form */
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.comment-form textarea {
+  width: 100%;
+  min-height: 84px;
+  max-height: 320px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e6ebe4;
+  background: #fff;
+  box-sizing: border-box;
+  resize: vertical;
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: inherit;
+  color: #222;
+  outline: none;
+  transition: box-shadow 0.12s, border-color 0.12s;
+}
+.comment-form textarea:focus {
+  border-color: #4a785e;
+  box-shadow: 0 8px 18px rgba(74,120,94,0.08);
+}
+
+/* small helper when replying */
+.replying-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #444;
+  background: #f6f7f5;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+/* buttons inside comment form */
+.comment-form .btn {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+/* comments list */
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* no comments */
+.no-comments {
+  color: #666;
+  padding: 12px 0;
+}
+
+/* single comment item */
+.comment-item {
+  display: block;
+}
+
+/* main row */
+.comment-main {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+/* avatar placeholder */
+.comment-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #eee;
+  flex: 0 0 44px;
+}
+
+/* head area: author + meta + actions */
+.comment-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.comment-head strong {
+  font-size: 14px;
+  color: #18231a;
+}
+
+/* small meta under author (time) */
+.comment-head .meta {
+  color: #777;
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+/* action buttons for each comment */
+.comment-head button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #dfe7e0;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.comment-head button:hover { transform: translateY(-1px); }
+
+/* body of comment */
+.comment-body {
+  margin-top: 8px;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* replies container (indented) */
+.comment-replies {
+  margin-top: 12px;
+  margin-left: 56px; /* indent under main comment */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* single reply item */
+.reply-item {
+  padding: 10px 12px;
+  background: #fafbf9;
+  border-radius: 8px;
+  border: 1px solid #eef3ec;
+}
+
+/* reply item head */
+.reply-item strong { font-size: 13px; color: #162016; }
+.reply-item .reply-meta { color: #666; font-size: 12px; margin-left: 8px; }
+
+/* small clean styles for inline controls inside replies */
+.reply-item .btn { padding: 6px 8px; font-size: 12px; border-width: 1px; }
+
+/* responsive adjustments */
+@media (max-width: 900px) {
+  .article-detail { padding: 0 12px; }
+  .comment-replies { margin-left: 48px; }
+  .comment-avatar { width: 40px; height: 40px; flex: 0 0 40px; }
+}
+
+@media (max-width: 600px) {
+  .detail-title { font-size: 20px; }
+  .detail-meta { gap: 8px; font-size: 13px; }
+  .comment-replies { margin-left: 40px; }
+  .comment-form textarea { min-height: 72px; }
+  .detail-actions { justify-content: center; gap: 12px; }
+  .btn { padding: 7px 12px; font-size: 13px; }
 }
