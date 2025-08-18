@@ -6,8 +6,6 @@ import StandardPlan  from "../../images/standard-plan.png";
 import CorePlan  from "../../images/core-plan.png";
 import PlusPlan  from "../../images/plus-plan.png";
 
-
-
 const PLANS = [
   {
     key: "base",
@@ -115,7 +113,7 @@ export default function IntroducePage() {
           </ul>
 
           <ul>
-            <li>모집기간: ~ 2025년 3월 9일(일요일)</li>
+            <li>모집기간: ~ 2025년 9월 15일(월요일)</li>
             <li>
               🏦 문의링크:{" "}
               <a href="https://open.kakao.com/o/sJTIwj1f" target="_blank" rel="noreferrer">
@@ -124,8 +122,14 @@ export default function IntroducePage() {
             </li>
             <li>
               🥅 지원서:{" "}
-              <a href="https://forms.gle/6RGcdVj2r4j5xAkD7" target="_blank" rel="noreferrer">
-                🎟️ 2025-1학기 코알라 신입부원 모집
+              <a href="https://forms.gle/pQyH8N2NLE6vEjQ17" target="_blank" rel="noreferrer">
+                🎟️ 2025-2학기 코알라 신입부원 모집
+              </a>
+            </li>
+            <li>
+              🎞️ 깃허브:{" "}
+              <a href="https://github.com/COALA-jbnu" target="_blank" rel="noreferrer">
+                🥖 COALA-jbnu github
               </a>
             </li>
           </ul>

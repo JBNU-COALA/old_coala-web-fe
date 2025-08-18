@@ -1,0 +1,14 @@
+.game-container {
+  text-align: center;
+  background: #111;
+  color: white;
+  font-family: sans-serif;
+  height: 100vh;
+}
+
+canvas {
+  background: black;
+  border: 2px solid white;
+  display: block;
+  margin: 0 auto;
+}
