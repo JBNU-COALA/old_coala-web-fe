@@ -1,18 +1,16 @@
-/* light / 300 */
+/* Gmarket Sans Font */
 @font-face {
   font-family: 'Gmarket Sans';
   font-style: normal;
   font-weight: 300;
   src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');
 }
-/* regular / 500 */
 @font-face {
   font-family: 'Gmarket Sans';
   font-style: normal;
   font-weight: 500;
   src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
 }
-/* bold / 700 */
 @font-face {
   font-family: 'Gmarket Sans';
   font-style: normal;
@@ -20,6 +18,7 @@
   src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
 }
 
+/* 공통 body */
 body, .board-table th, .board-table td {
   font-family: 'Gmarket Sans', sans-serif;
 }
@@ -27,15 +26,26 @@ body, .board-table th, .board-table td {
 .board-page {
   padding: 24px;
   background: #FAFAFA;
-  font-family: 'GmarketSansMedium', sans-serif;
+  font-family: 'Gmarket Sans', sans-serif;
 }
 
+.page-title {
+  margin-bottom: 16px;
+  padding: 0 300px; 
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.table-wrapper {
+  padding: 0 300px;     
+}
+
+/* 테이블 */
 .board-table {
   width: 100%;
-  background: #ffffff;
+  background: #fff;
   border-collapse: collapse;
   margin-bottom: 16px;
-  font-weight: 500;
 }
 
 .board-table th,
@@ -65,22 +75,79 @@ body, .board-table th, .board-table td {
   text-decoration: underline;
 }
 
-.page-title {
-  margin-bottom: 16px;
-  padding: 0 300px; 
-  font-size: 24px;
-  font-weight: bold;
+/* 검색 박스 */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Gmarket Sans', sans-serif;
 }
 
-.table-wrapper {
-  padding: 0 300px;     
+.search-box input {
+  min-width: 240px;
+  max-width: 520px;
+  width: 320px;
+  padding: 8px 12px;
+  border: 1px solid #d7dfd6;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  color: #222;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
 }
 
+.search-box input:focus {
+  border-color: #4a785e;
+  box-shadow: 0 4px 12px rgba(74,120,94,0.12);
+}
+
+.search-box button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  min-height: 36px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease, color 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease;
+  border: 2px solid transparent;
+}
+
+.search-box button[type="submit"] {
+  background: #4a785e;
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 10px rgba(74,120,94,0.12);
+}
+.search-box button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(74,120,94,0.18);
+}
+.search-box button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+.search-box button[type="button"] {
+  background: #fff;
+  color: #4a785e;
+  border: 2px solid #4a785e;
+}
+.search-box button[type="button"]:hover {
+  background: #4a785e;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* 페이지네이션 */
 .pagination-container {
-  position: relative;        
-  padding: 0 24px;           
+  position: relative;
+  padding: 0 24px;
   box-sizing: border-box;
-  height: 60px;              
+  height: 60px;
 }
 
 .pagination {
@@ -105,11 +172,7 @@ body, .board-table th, .board-table td {
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: 
-    background 0.2s ease,
-    color 0.2s ease,
-    transform 0.1s ease,
-    box-shadow 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
 }
 
 .page-btn:hover {
@@ -124,4 +187,38 @@ body, .board-table th, .board-table td {
   color: #fff;
   border-color: transparent;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* 반응형 */
+@media (max-width: 900px) {
+  .search-box input { width: 240px; }
+}
+@media (max-width: 600px) {
+  .search-box {
+    gap: 6px;
+  }
+  .search-box input {
+    width: 160px;
+    min-width: 100px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .search-box button {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .table-wrapper {
+    padding: 0 12px;
+  }
+
+  .board-table th,
+  .board-table td {
+    padding: 6px;
+    font-size: 12px;
+  }
+
+  .page-title {
+    padding: 0 12px;
+  }
 }

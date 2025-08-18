@@ -1,14 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./GamePage.css";
 
-/**
- * 간단한 플랫포머(슈퍼마리오 느낌)
- * - 좌우 이동: ArrowLeft / ArrowRight
- * - 점프: Space 또는 ArrowUp
- * - 중력, 마찰, 충돌 처리(바닥/플랫폼/적/코인)
- * - 점수 시스템(코인 10점, 적 밟기 50점)
- * - 게임 오버 / 재시작
- */
+const COIN_RESPAWN_TIME = 300; // 프레임 단위 (대략 5초 @ 60fps)
+const coins = [
+  { x: 150, y: HEIGHT - 160, r: 8, collected: false, respawnTimer: 0 },
+  { x: 330, y: HEIGHT - 220, r: 8, collected: false, respawnTimer: 0 },
+  { x: 560, y: HEIGHT - 280, r: 8, collected: false, respawnTimer: 0 },
+  { x: 700, y: HEIGHT - 140, r: 8, collected: false, respawnTimer: 0 },
+];
 
 function GamePage() {
   const canvasRef = useRef(null);
@@ -193,14 +192,26 @@ function GamePage() {
 
       // 코인 수집
       for (const c of coins) {
-        if (c.collected) continue;
-        const circle = { x: c.x, y: c.y, r: c.r };
-        const rect = { x: player.x, y: player.y, w: player.w, h: player.h };
-        if (circleRectIntersect(circle, rect)) {
-          c.collected = true;
-          setScore((s) => s + 10);
+            if (!c.collected) {
+                const circle = { x: c.x, y: c.y, r: c.r };
+                const rect = { x: player.x, y: player.y, w: player.w, h: player.h };
+                if (circleRectIntersect(circle, rect)) {
+                c.collected = true;
+                c.respawnTimer = COIN_RESPAWN_TIME;
+                setScore((s) => s + 10);
+                }
+            }
         }
-      }
+
+        // 코인 갱신 (리젠 처리)
+     for (const c of coins) {
+            if (c.collected && c.respawnTimer > 0) {
+                c.respawnTimer--;
+                if (c.respawnTimer <= 0) {
+                c.collected = false;
+                }
+            }
+        }
     }
 
     // 적 AI(좌우 패트롤)
