@@ -3,12 +3,14 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "./ArticleDetail.css";
 
+const API_BASE = process.env.REACT_APP_API_BASE 
+
 export default function ArticleDetail() {
   const { board, id } = useParams(); // id = postId
   const navigate = useNavigate();
 
   const [article, setArticle] = useState(null);
-  const [comments, setComments] = useState([]); // array of comment objects (may include replies)
+  const [comments, setComments] = useState([]);
   const [loadingArticle, setLoadingArticle] = useState(true);
   const [loadingComments, setLoadingComments] = useState(true);
   const [errorArticle, setErrorArticle] = useState("");
@@ -16,53 +18,56 @@ export default function ArticleDetail() {
 
   // comment form state
   const [newComment, setNewComment] = useState("");
-  const [replyingTo, setReplyingTo] = useState(null); // comment id we're replying to (or null)
+  const [replyingTo, setReplyingTo] = useState(null);
   const [submittingComment, setSubmittingComment] = useState(false);
 
-  // simple auth info
+  // auth info
   const [user, setUser] = useState({ loggedIn: false, role: null });
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-    if (token) {
-      setUser({ loggedIn: true, role: localStorage.getItem("role") || null });
-    } else {
-      setUser({ loggedIn: false, role: null });
-    }
+    if (token) setUser({ loggedIn: true, role: localStorage.getItem("role") || null });
+    else setUser({ loggedIn: false, role: null });
   }, []);
 
   // helper headers
-  const getAuthHeaders = () => {
-    const headers = { Accept: "application/json", "Content-Type": "application/json" };
+  const getAuthHeaders = (withContentType = false) => {
+    const headers = { Accept: "application/json" };
+    if (withContentType) headers["Content-Type"] = "application/json";
     const token = localStorage.getItem("token");
     if (token) headers["Authorization"] = `Bearer ${token}`;
     return headers;
   };
 
-  // fetch article
+  // fetch single article by id
   useEffect(() => {
     let cancelled = false;
     const fetchArticle = async () => {
       setLoadingArticle(true);
       setErrorArticle("");
       try {
-        // API spec: GET /api/boards/posts/{id}
-        const res = await fetch(`/api/boards/posts/${id}`, {
+        const url = `${API_BASE}/api/boards/posts/${encodeURIComponent(id)}`;
+        const res = await fetch(url, {
           method: "GET",
-          headers: { Accept: "application/json" }
+          headers: getAuthHeaders()
         });
+
         if (!res.ok) {
-          if (res.status === 404) throw new Error("게시글을 찾을 수 없습니다.");
-          throw new Error(`게시글 불러오기 실패 (${res.status})`);
+          if (res.status === 404) throw new Error("게시글을 찾을 수 없습니다 (404).");
+          if (res.status === 401) throw new Error("인증이 필요합니다 (401).");
+          throw new Error(`게시글 불러오기 실패 (status ${res.status}).`);
         }
-        const data = await res.json();
-        if (!cancelled) setArticle(data);
+
+        // Try parse JSON safely
+        const data = await res.json().catch(() => null);
+        if (!cancelled) setArticle(data ?? null);
       } catch (err) {
         if (!cancelled) setErrorArticle(err.message || "게시글을 불러오지 못했습니다.");
       } finally {
         if (!cancelled) setLoadingArticle(false);
       }
     };
+
     fetchArticle();
     return () => { cancelled = true; };
   }, [id]);
@@ -74,27 +79,44 @@ export default function ArticleDetail() {
       setLoadingComments(true);
       setErrorComments("");
       try {
-        const res = await fetch(`/api/boards/posts/${id}/comments`, {
+        const url = `${API_BASE}/api/boards/posts/${encodeURIComponent(id)}/comments`;
+        const res = await fetch(url, {
           method: "GET",
-          headers: { Accept: "application/json" }
+          headers: getAuthHeaders()
         });
         if (!res.ok) {
-          throw new Error(`댓글 불러오기 실패 (${res.status})`);
+          if (res.status === 404) throw new Error("댓글을 불러오지 못했습니다 (404).");
+          throw new Error(`댓글 불러오기 실패 (status ${res.status}).`);
         }
-        const data = await res.json(); // spec: array of comments with nested replies
-        if (!cancelled) {
-          // Ensure structure: top-level comments with replies array
-          setComments(Array.isArray(data) ? data : []);
-        }
+        const data = await res.json().catch(() => []);
+        if (!cancelled) setComments(Array.isArray(data) ? data : []);
       } catch (err) {
         if (!cancelled) setErrorComments(err.message || "댓글을 불러오지 못했습니다.");
       } finally {
         if (!cancelled) setLoadingComments(false);
       }
     };
+
     fetchComments();
     return () => { cancelled = true; };
   }, [id]);
+
+  // helper to reload comments
+  const reloadComments = async () => {
+    setLoadingComments(true);
+    setErrorComments("");
+    try {
+      const url = `${API_BASE}/api/boards/posts/${encodeURIComponent(id)}/comments`;
+      const res = await fetch(url, { method: "GET", headers: getAuthHeaders() });
+      if (!res.ok) throw new Error(`댓글 불러오기 실패 (status ${res.status})`);
+      const data = await res.json().catch(() => []);
+      setComments(Array.isArray(data) ? data : []);
+    } catch (err) {
+      setErrorComments(err.message || "댓글을 불러오지 못했습니다.");
+    } finally {
+      setLoadingComments(false);
+    }
+  };
 
   // submit a new comment or reply
   const handleSubmitComment = async (e) => {
@@ -115,21 +137,21 @@ export default function ArticleDetail() {
 
     setSubmittingComment(true);
     try {
-      const res = await fetch("/api/boards/comments", {
+      const url = `${API_BASE}/api/boards/comments`;
+      const res = await fetch(url, {
         method: "POST",
-        headers: getAuthHeaders(),
+        headers: getAuthHeaders(true),
         body: JSON.stringify(payload)
       });
 
-      if (res.status === 201) {
+      if (res.status === 201 || res.ok) {
         const created = await res.json().catch(() => null);
-        // If server returns the created comment object, integrate it into comments state.
         if (created) {
-          // If it is a reply, find parent and append to its replies; otherwise add to top-level
+          // integrate created comment locally
           if (created.parentId) {
             setComments(prev => prev.map(c => {
               if (c.id === created.parentId) {
-                const replies = Array.isArray(c.replies) ? c.replies.concat(created) : [created];
+                const replies = Array.isArray(c.replies) ? [...c.replies, created] : [created];
                 return { ...c, replies };
               }
               return c;
@@ -138,7 +160,7 @@ export default function ArticleDetail() {
             setComments(prev => [created, ...prev]);
           }
         } else {
-          // fallback: refetch comments if server didn't return created object
+          // fallback: reload from server
           await reloadComments();
         }
         setNewComment("");
@@ -148,7 +170,7 @@ export default function ArticleDetail() {
         navigate("/login");
       } else {
         const errData = await res.json().catch(() => ({}));
-        alert(errData.message || `댓글 작성 실패 (${res.status})`);
+        alert(errData.message || `댓글 작성 실패 (status ${res.status})`);
       }
     } catch (err) {
       console.error("submit comment error", err);
@@ -163,21 +185,16 @@ export default function ArticleDetail() {
     const ok = window.confirm("정말 댓글을 삭제하시겠습니까?");
     if (!ok) return;
     try {
-      const res = await fetch(`/api/boards/comments/${commentId}`, {
+      const url = `${API_BASE}/api/boards/comments/${encodeURIComponent(commentId)}`;
+      const res = await fetch(url, {
         method: "DELETE",
         headers: getAuthHeaders()
       });
       if (res.ok) {
-        // remove from local state
         setComments(prev => {
-          // remove any comment with id === commentId; also remove replies with same id
-          const without = prev.filter(c => c.id !== commentId)
-            .map(c => {
-              if (Array.isArray(c.replies)) {
-                return { ...c, replies: c.replies.filter(r => r.id !== commentId) };
-              }
-              return c;
-            });
+          const without = prev
+            .filter(c => c.id !== commentId)
+            .map(c => ({ ...c, replies: Array.isArray(c.replies) ? c.replies.filter(r => r.id !== commentId) : [] }));
           return without;
         });
         alert("댓글이 삭제되었습니다.");
@@ -188,29 +205,11 @@ export default function ArticleDetail() {
         alert("삭제 권한이 없습니다.");
       } else {
         const d = await res.json().catch(() => ({}));
-        alert(d.message || `댓글 삭제 실패 (${res.status})`);
+        alert(d.message || `댓글 삭제 실패 (status ${res.status})`);
       }
     } catch (err) {
       console.error("delete comment error", err);
       alert("서버에 연결할 수 없습니다.");
-    }
-  };
-
-  // helper to reload comments from server
-  const reloadComments = async () => {
-    setLoadingComments(true);
-    try {
-      const res = await fetch(`/api/boards/posts/${id}/comments`, {
-        method: "GET",
-        headers: { Accept: "application/json" }
-      });
-      if (!res.ok) throw new Error("댓글을 불러오지 못했습니다.");
-      const data = await res.json();
-      setComments(Array.isArray(data) ? data : []);
-    } catch (err) {
-      setErrorComments(err.message || "댓글을 불러오지 못했습니다.");
-    } finally {
-      setLoadingComments(false);
     }
   };
 
@@ -224,7 +223,7 @@ export default function ArticleDetail() {
         <h1 className="detail-title">{article.title}</h1>
         <div className="detail-meta">
           <span>번호: {article.id}</span>
-          <span>작성자: {article.author}</span>
+          <span>작성자: {article.author ?? article.writer ?? ""}</span>
           <span>조회: {article.viewCount ?? article.views ?? 0}</span>
           <span>댓글: {article.commentCount ?? 0}</span>
           <span>카테고리: {article.category ?? ""}</span>
@@ -234,8 +233,7 @@ export default function ArticleDetail() {
       <div className="detail-content">
         <div
           className="content-body"
-          // server may return HTML — if not, this will still render plain text correctly
-          dangerouslySetInnerHTML={{ __html: article.content }}
+          dangerouslySetInnerHTML={{ __html: article.content ?? "" }}
         />
       </div>
 
@@ -249,13 +247,12 @@ export default function ArticleDetail() {
       <section className="comments-section">
         <h3>댓글</h3>
 
-        {/* new comment / reply form */}
         <form className="comment-form" onSubmit={handleSubmitComment}>
-          {replyingTo ? (
+          {replyingTo && (
             <div className="replying-info">
               답글 작성 중 - <button type="button" onClick={() => setReplyingTo(null)}>취소</button>
             </div>
-          ) : null}
+          )}
           <textarea
             value={newComment}
             onChange={e => setNewComment(e.target.value)}
@@ -268,14 +265,13 @@ export default function ArticleDetail() {
               {submittingComment ? "등록중..." : (replyingTo ? "답글 등록" : "댓글 등록")}
             </button>
             <button type="button" className="btn outline" onClick={() => { setNewComment(""); setReplyingTo(null); }}>취소</button>
-            <button type="button" className="btn" onClick={() => { setNewComment(""); }}>지우기</button>
+            <button type="button" className="btn" onClick={() => setNewComment("")}>지우기</button>
           </div>
         </form>
 
-        <div className="comments-list">
-          {loadingComments ? <div>댓글 로딩중...</div> : null}
-          {errorComments ? <div className="error">{errorComments}</div> : null}
-
+        <div className="comments-list" style={{ marginTop: 16 }}>
+          {loadingComments && <div>댓글 로딩중...</div>}
+          {errorComments && <div className="error">{errorComments}</div>}
           {!loadingComments && comments.length === 0 && <div className="no-comments">등록된 댓글이 없습니다.</div>}
 
           {comments.map(comment => (
@@ -287,37 +283,35 @@ export default function ArticleDetail() {
                     <div>
                       <strong>{comment.author}</strong>
                       <span style={{ marginLeft: 8, color: '#666', fontSize: 13 }}>
-                        {new Date(comment.createdAt).toLocaleString()}
+                        {comment.createdAt ? new Date(comment.createdAt).toLocaleString() : ""}
                       </span>
                     </div>
                     <div style={{ display: 'flex', gap: 8 }}>
                       <button className="btn" onClick={() => { setReplyingTo(comment.id); window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); }}>
                         답글
                       </button>
-                      {user.loggedIn ? (
-                        <button className="btn outline" onClick={() => handleDeleteComment(comment.id)}>삭제</button>
-                      ) : null}
+                      {user.loggedIn && <button className="btn outline" onClick={() => handleDeleteComment(comment.id)}>삭제</button>}
                     </div>
                   </div>
 
                   <div className="comment-body" style={{ marginTop: 8 }}>
-                    <div dangerouslySetInnerHTML={{ __html: comment.content }} />
+                    <div dangerouslySetInnerHTML={{ __html: comment.content ?? "" }} />
                   </div>
 
-                  {/* replies */}
                   {Array.isArray(comment.replies) && comment.replies.length > 0 && (
                     <div className="comment-replies" style={{ marginTop: 10, marginLeft: 56 }}>
                       {comment.replies.map(reply => (
                         <div key={reply.id} className="reply-item" style={{ padding: '8px 12px', background: '#fafafa', borderRadius: 8, marginBottom: 8 }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                            <div><strong>{reply.author}</strong> <span style={{ marginLeft: 8, color: '#666', fontSize: 13 }}>{new Date(reply.createdAt).toLocaleString()}</span></div>
                             <div>
-                              {user.loggedIn ? (
-                                <button className="btn outline" onClick={() => handleDeleteComment(reply.id)}>삭제</button>
-                              ) : null}
+                              <strong>{reply.author}</strong>
+                              <span style={{ marginLeft: 8, color: '#666', fontSize: 13 }}>{reply.createdAt ? new Date(reply.createdAt).toLocaleString() : ""}</span>
+                            </div>
+                            <div>
+                              {user.loggedIn && <button className="btn outline" onClick={() => handleDeleteComment(reply.id)}>삭제</button>}
                             </div>
                           </div>
-                          <div style={{ marginTop: 6 }} dangerouslySetInnerHTML={{ __html: reply.content }} />
+                          <div style={{ marginTop: 6 }} dangerouslySetInnerHTML={{ __html: reply.content ?? "" }} />
                         </div>
                       ))}
                     </div>

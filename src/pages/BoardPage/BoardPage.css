@@ -169,25 +169,6 @@ body, .board-table th, .board-table td {
   justify-content: center;
 }
 
-/* 반응형: 화면이 좁아지면 input이 유연하게 줄어듦 */
-@media (max-width: 900px) {
-  .search-box input { width: 240px; }
-}
-@media (max-width: 600px) {
-  .search-box {
-    gap: 6px;
-  }
-  .search-box input {
-    width: 160px;
-    min-width: 100px;
-    padding: 6px 10px;
-    font-size: 13px;
-  }
-  .search-box button {
-    padding: 6px 10px;
-    font-size: 12px;
-  }
-}
 
 
 .page-title {
@@ -354,42 +335,203 @@ body, .board-table th, .board-table td {
   opacity: 0.9;
 }
 
-@media (max-width: 600px) {
+/* ===== responsive fixes for board page (add at end of board.css) ===== */
 
-  .pagination-container {
-    display: flex;
-    flex-direction: column;   
-    align-items: center;      
-    padding: 0 24px;
-    box-sizing: border-box;
+/* medium screens */
+@media (max-width: 900px) {
+  /* Reduce wide paddings used for desktop layout */
+  .page-title,
+  .table-wrapper,
+  .controls {
+    padding: 0 24px !important;
   }
 
-  .pagination {
-    margin: 0 0 12px;         
+  /* Slider: keep full width but remove extra flex rules that could stretch */
+  .board-slider {
+    max-width: 100%;
+    margin: 0 auto 16px;
+    height: 90px;
   }
 
-  .action-buttons {
-    position: static;        
-    margin: 80px;                
-    padding: 0 5px;
+  /* Search box: allow wrapping and let input grow */
+  .controls .search-box {
+    flex-wrap: wrap;
+    width: 100%;
     gap: 8px;
-    display: flex;
+  }
+  .controls .search-box input {
+    flex: 1 1 auto;
+    min-width: 160px;
+    max-width: none;
+    width: auto;
+  }
+  .controls .search-box button {
+    flex: 0 0 auto;
   }
 
+  /* Pagination: switch from absolute center to normal flow centered block */
+  .pagination-container {
+    height: auto;
+    padding: 12px 24px;
+  }
+  .pagination {
+    position: static;
+    transform: none;
+    left: auto;
+    top: auto;
+    display: flex;
+    justify-content: center;
+    margin: 8px 0;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
 
+  /* Action buttons: move into normal flow beneath pagination */
+  .action-buttons {
+    position: static;
+    transform: none;
+    right: auto;
+    top: auto;
+    margin: 8px 24px 0 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    width: calc(100% - 48px);
+  }
 
+  /* Make page buttons slightly smaller on medium */
+  .page-btn {
+    min-width: 36px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
 
-  .table-wrapper {
+  /* Buttons size */
+  .btn.write, .btn.edit {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+/* ===== optimize search & action buttons at 600px / 480px ===== */
+
+/* 600px 이하: 입력은 유연하게, 버튼은 작고 터치 가능하게 (inline 유지) */
+@media (max-width: 600px) {
+  /* container padding 조정 */
+  .controls { padding: 0 16px; gap: 8px; }
+
+  /* search box: input이 가능한 폭을 채우고 버튼은 최소 공간 차지 */
+  .search-box {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: nowrap;          /* 한 줄 유지하려 시도 */
+    width: 100%;
+  }
+  .search-box input {
+    flex: 1 1 auto;
+    min-width: 0;               /* 축소 허용 */
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .search-box button {
+    flex: 0 0 auto;
+    padding: 8px 10px;
+    font-size: 13px;
+    min-height: 44px;           /* 터치 친화적 최소 높이 */
+    border-radius: 8px;
+  }
+
+  /* action buttons (글쓰기/수정) : 화면 흐름에 맞춰 아래로 내려오고 우측 정렬 유지 */
+  .action-buttons {
+    position: static;
+    margin: 8px 0 0 0;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .btn.write, .btn.edit {
+    padding: 8px 12px;
+    font-size: 14px;
+    min-height: 44px;
+    border-radius: 8px;
+  }
+}
+
+/* 480px 이하: 검색창과 버튼을 세로/2열 레이아웃으로 정리, 버튼들 충분한 너비 확보 */
+@media (max-width: 480px) {
+  .controls {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  /* 검색영역: 입력은 전체폭, 버튼 두개는 한 줄에 48%씩(또는 필요시 쌓임) */
+  .search-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+  }
+  .search-box input {
+    flex: 1 1 100%;
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+  }
+  .search-box button {
+    flex: 0 0 48%;
+    width: 48%;
+    padding: 10px;
+    font-size: 14px;
+    min-height: 44px;
+    border-radius: 8px;
+  }
+
+  /* action buttons: 화면 너비에 맞춰 두 개 옆배치(48% each) 또는 좁으면 자동 줄바꿈 */
+  .action-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    width: 100%;
+    margin: 6px 0 12px 0;
+    flex-wrap: wrap;
+  }
+  .btn.write, .btn.edit {
+    flex: 0 0 48%;
+    width: 48%;
+    padding: 12px;
+    font-size: 15px;
+    min-height: 48px;  /* 모바일에서 편한 터치 크기 */
+    border-radius: 8px;
+  }
+
+  /* 우선순위: 보통 글쓰기 버튼을 더 눈에 띄게 */
+  .btn.write { order: 1; }
+  .btn.edit  { order: 2; }
+
+  /* 테이블/타이틀 패딩 축소 */
+  .page-title, .table-wrapper {
     padding: 0 12px;
   }
 
-  .board-table th,
-  .board-table td {
-    padding: 6px;
+  /* 페이지 넘버 작게 */
+  .page-btn {
+    min-width: 34px;
+    padding: 6px 8px;
     font-size: 12px;
   }
+}
 
-  .page-title {
-    padding: 0 12px;
+/* 아주 좁은 화면에서 버튼들이 겹치면 쌓이도록 보정 */
+@media (max-width: 360px) {
+  .search-box button, .btn.write, .btn.edit {
+    flex: 1 1 100%;
+    width: 100%;
   }
+  .action-buttons { flex-direction: column; gap: 8px; }
 }

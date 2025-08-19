@@ -8,8 +8,10 @@ import slide2 from "../../images/banner2.png";
 import slide3 from "../../images/banner3.png";
 import slide4 from "../../images/banner4.png";
 
+import { boardApi } from '../../utils/api'; 
+
 export default function BoardPage() {
-  const { board } = useParams(); // route param (could be id or slug/title fragment)
+  const { board } = useParams(); // route param
   const navigate = useNavigate();
 
   const slideImages = [slide1, slide2, slide3, slide4];
@@ -48,18 +50,8 @@ export default function BoardPage() {
   // load user info once
   useEffect(() => {
     const token = localStorage.getItem('token');
-    if (token) {
-      setUser({ loggedIn: true, role: localStorage.getItem('role') || 'user' });
-    }
+    if (token) setUser({ loggedIn: true, role: localStorage.getItem('role') || 'user' });
   }, []);
-
-  // Helper: build authorization header if token exists
-  const getAuthHeaders = () => {
-    const headers = { Accept: 'application/json', 'Content-Type': 'application/json' };
-    const token = localStorage.getItem('token');
-    if (token) headers['Authorization'] = `Bearer ${token}`;
-    return headers;
-  };
 
   // Helper: determine boardId to use in posts APIs
   const resolveBoardId = () => {
@@ -71,19 +63,19 @@ export default function BoardPage() {
     return board;
   };
 
-  // Fetch boards list
+  // Fetch boards list (uses boardApi)
   useEffect(() => {
     let cancelled = false;
     const fetchBoards = async () => {
       setBoardsLoading(true);
       setBoardsError('');
       try {
-        const res = await fetch('/api/boards', { method: 'GET', headers: { Accept: 'application/json' }});
-        if (!res.ok) throw new Error(`Boards fetch failed (${res.status})`);
-        const data = await res.json();
+        const { data } = await boardApi('/api/boards', { method: 'GET' });
         if (cancelled) return;
-        setBoards(Array.isArray(data) ? data : []);
-        const match = (Array.isArray(data) ? data : []).find(b => {
+        const arr = Array.isArray(data) ? data : [];
+        setBoards(arr);
+        // try to set boardInfo automatically from route param
+        const match = arr.find(b => {
           if (!b) return false;
           if (String(b.id) === String(board)) return true;
           if (b.title && String(b.title).toLowerCase().includes(String(board || '').toLowerCase())) return true;
@@ -114,27 +106,23 @@ export default function BoardPage() {
       setPostsError('');
       try {
         if (isSearchMode && query.trim() !== '') {
-          const q = encodeURIComponent(query.trim());
-          const res = await fetch(`/api/boards/${boardId}/search?query=${q}`, {
-            method: 'GET',
-            headers: { Accept: 'application/json' }
-          });
-          if (!res.ok) throw new Error(`Search failed (${res.status})`);
-          const data = await res.json();
+          // search endpoint
+          const q = query.trim();
+          const { data } = await boardApi(`/api/boards/${boardId}/search`, { method: 'GET', query: { query: q } });
           if (cancelled) return;
-          setPosts(Array.isArray(data) ? data : []);
-          setPagination({ total: Array.isArray(data) ? data.length : 0, page: 1, limit, totalPages: 1 });
+          const arr = Array.isArray(data) ? data : (data?.posts || []);
+          setPosts(arr);
+          setPagination({ total: arr.length, page: 1, limit, totalPages: 1 });
         } else {
-          const res = await fetch(`/api/boards/${boardId}/posts?page=${page}&limit=${limit}`, {
-            method: 'GET',
-            headers: { Accept: 'application/json' }
-          });
-          if (!res.ok) throw new Error(`Posts fetch failed (${res.status})`);
-          const data = await res.json();
+          // normal listing
+          const { data } = await boardApi(`/api/boards/${boardId}/posts`, { method: 'GET', query: { page, limit } });
           if (cancelled) return;
-          const postsArray = data?.posts || [];
+          // support two response shapes:
+          // 1) { posts: [...], pagination: {...} }
+          // 2) array of posts
+          const postsArray = Array.isArray(data) ? data : (data?.posts || []);
           setPosts(postsArray);
-          setPagination(data?.pagination || { total: postsArray.length, page, limit, totalPages: 1 });
+          setPagination(data?.pagination || { total: postsArray.length, page, limit, totalPages: data?.pagination?.totalPages || Math.max(1, Math.ceil((data?.pagination?.total || postsArray.length) / limit)) });
         }
         setSelectedIds([]);
       } catch (err) {
@@ -155,30 +143,21 @@ export default function BoardPage() {
     setSelectedIds(s => s.includes(id) ? s.filter(x => x !== id) : [...s, id]);
   };
 
-  // delete post
+  // delete post (uses boardApi which attaches auth headers if implemented)
   const handleDeletePost = async (postId) => {
     const ok = window.confirm('정말 이 게시글을 삭제하시겠습니까?');
     if (!ok) return;
     const boardId = resolveBoardId();
     try {
-      const res = await fetch(`/api/boards/${boardId}/posts/${postId}`, {
-        method: 'DELETE',
-        headers: getAuthHeaders()
-      });
-      if (res.ok) {
-        alert('게시글이 삭제되었습니다.');
-        setPage(1);
-      } else if (res.status === 401) {
-        alert('인증이 필요합니다.');
-      } else if (res.status === 403) {
-        alert('삭제 권한이 없습니다.');
-      } else {
-        const d = await res.json().catch(() => ({}));
-        alert(d.message || `삭제 실패 (${res.status})`);
-      }
+      await boardApi(`/api/boards/${boardId}/posts/${postId}`, { method: 'DELETE' });
+      alert('게시글이 삭제되었습니다.');
+      // reload: refetch current page (setPage to force effect) or just remove locally
+      setPage(1);
     } catch (err) {
       console.error('delete post error', err);
-      alert('서버에 연결할 수 없습니다.');
+      if (err.status === 401) alert('인증이 필요합니다.');
+      else if (err.status === 403) alert('삭제 권한이 없습니다.');
+      else alert(err.data?.message || '서버에 연결할 수 없습니다.');
     }
   };
 
@@ -240,7 +219,7 @@ export default function BoardPage() {
         {boardsLoading ? <span style={{ marginLeft: 12, fontSize: 14 }}>로딩...</span> : null}
       </h2>
 
-      {/* controls: search only (top write button removed) */}
+      {/* controls: search only */}
       <div className="controls" style={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', padding: '0 300px', gap: 12 }}>
         <form className="search-box" onSubmit={handleSearchSubmit} style={{ display: 'flex', gap: 8 }}>
           <input value={query} onChange={e => setQuery(e.target.value)} placeholder="게시글 검색" />
