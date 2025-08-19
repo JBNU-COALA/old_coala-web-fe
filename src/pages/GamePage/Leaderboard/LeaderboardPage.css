@@ -1,0 +1,68 @@
+/* 리더보드 페이지 공용 스타일 */
+.leader-root {
+  min-height: 100vh;
+  background: #0f1420;
+  color: #fff;
+  padding: 20px;
+}
+
+.leader-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #0f1826;
+  border: 1px solid #2c3344;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.leader-title {
+  margin-top: 0;
+  font-weight: 700;
+}
+
+.leader-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.leader-tab {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #2c3344;
+  background: #1b2333;
+  color: #fff;
+  cursor: pointer;
+}
+.leader-tab.active {
+  background: #2d6cdf;
+}
+
+.leader-status {
+  color: #ff8a8a;
+}
+
+.leader-grid {
+  display: grid;
+  grid-template-columns: 60px 1fr 120px 200px;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.leader-head {
+  opacity: 0.7;
+}
+
+.leader-row > div {
+  padding: 4px 0;
+}
+
+@media (max-width: 700px) {
+  .leader-grid {
+    grid-template-columns: 50px 1fr 100px;
+  }
+  .leader-grid .playedAt {
+    display: none;
+  }
+}

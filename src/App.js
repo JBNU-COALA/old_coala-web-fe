@@ -8,10 +8,10 @@ import AuthPage       from "./pages/AuthPage/AuthPage";
 import IntroducePage  from "./pages/IntroducePage/IntroducePage";
 import BoardPage      from "./pages/BoardPage/BoardPage";
 import ArticleDetail  from "./pages/BoardPage/ArticleDetail"; // 기존 위치 사용 중이면 유지
-import WritePostPage  from "./pages/WritePostPage/WritePostPage"; // 새로 추가한 페이지
+import WritePostPage  from "./pages/WritePostPage/WritePostPage";
+import GameHubLayout  from "./pages/GamePage/GameHubLayout";
 // import EditPostPage from "./pages/EditPostPage/EditPostPage"; // 선택: 별도 편집 페이지가 있다면 import
 
-import GamePage       from "./pages/GamePage/GamePage";
 import MemberPage     from "./pages/MemberPage/MemberPage";
 
 export default function App() {
@@ -32,7 +32,7 @@ export default function App() {
         <Route path="/board/:board/edit/:id"  element={<WritePostPage />} /> {/* 또는 EditPostPage */}
         <Route path="/board/:board/:id"       element={<ArticleDetail />} />
 
-        <Route path="/game"   element={<GamePage />} />
+        <Route path="/games"   element={<GameHubLayout />} />
         <Route path="/member" element={<MemberPage />} />
 
         <Route path="*" element={<h2>페이지를 찾을 수 없습니다.</h2>} />
