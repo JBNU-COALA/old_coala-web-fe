@@ -1,4 +1,4 @@
-import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import { useMemo } from "react";
 import "./GameHubLayout.css";
 
@@ -11,16 +11,20 @@ export const GAME_LIST = [
 ];
 
 function TopBar() {
-  const loc = useLocation();
-  const isHome = loc.pathname === "/game";
+  const navigate = useNavigate();
   return (
     <div className="gamehub-topbar">
-      <Link to="/">← 사이트 홈</Link>
-      <div className="divider">/</div>
-      <Link to="/game">미니게임 허브</Link>
+      {/* 좌측은 비움 */}
       <div className="spacer" />
-      {!isHome && <Link to="/game">목록으로</Link>}
-      <Link to="/leaderboard" style={{ marginLeft: 12 }}>리더보드</Link>
+      {/* 우측 상단 동그란 리더보드 버튼 */}
+      <button
+        className="leader-fab"
+        aria-label="리더보드"
+        title="리더보드"
+        onClick={() => navigate("/leaderboard")}
+      >
+        ★
+      </button>
     </div>
   );
 }
@@ -34,11 +38,12 @@ export function GameHubHome() {
       <div className="gamehub-home-inner">
         <h2 className="gamehub-home-title">미니게임 허브</h2>
         <p className="gamehub-home-desc">원하는 게임을 선택해 플레이하세요.</p>
+
         <div className="gamehub-grid">
           {games.map((g) => (
             <button
               key={g.slug}
-              className="gamehub-card"
+              className="gamehub-card pill"
               onClick={() => navigate(`/games/${g.slug}`)}
             >
               <div className="gamehub-card-title">{g.name}</div>

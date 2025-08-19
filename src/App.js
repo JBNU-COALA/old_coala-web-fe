@@ -32,7 +32,7 @@ export default function App() {
         <Route path="/board/:board/edit/:id"  element={<WritePostPage />} /> {/* 또는 EditPostPage */}
         <Route path="/board/:board/:id"       element={<ArticleDetail />} />
 
-        <Route path="/game"   element={<GameHubLayout />} />
+        <Route path="/games"   element={<GameHubLayout />} />
         <Route path="/member" element={<MemberPage />} />
 
         <Route path="*" element={<h2>페이지를 찾을 수 없습니다.</h2>} />
