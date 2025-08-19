@@ -12,14 +12,14 @@ export const GAME_LIST = [
 
 function TopBar() {
   const loc = useLocation();
-  const isHome = loc.pathname === "/games";
+  const isHome = loc.pathname === "/game";
   return (
     <div className="gamehub-topbar">
       <Link to="/">← 사이트 홈</Link>
       <div className="divider">/</div>
-      <Link to="/games">미니게임 허브</Link>
+      <Link to="/game">미니게임 허브</Link>
       <div className="spacer" />
-      {!isHome && <Link to="/games">목록으로</Link>}
+      {!isHome && <Link to="/game">목록으로</Link>}
       <Link to="/leaderboard" style={{ marginLeft: 12 }}>리더보드</Link>
     </div>
   );
