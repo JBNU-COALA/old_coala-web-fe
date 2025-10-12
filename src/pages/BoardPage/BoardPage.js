@@ -181,7 +181,7 @@ export default function BoardPage() {
   // write/edit handlers reuse existing logic (permissions checked)
   const handleWrite = () => {
     if (board === 'notice' && user.role !== 'admin') { alert('권한이 없습니다.'); return; }
-    if (board !== 'notice' && !user.loggedIn) { alert('로그인이 필요합니다.'); return; }
+    // if (board !== 'notice' && !user.loggedIn) { alert('로그인이 필요합니다.'); return; }
     navigate(`/board/${board}/write`);
   };
 

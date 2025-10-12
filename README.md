@@ -1,7 +1,7 @@
 # 🐨 Coala 공식 홈페이지
 
 > 전북대학교 컴퓨터인공지능학부 Coala 동아리 공식 웹사이트입니다.
-
+(테스트)
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fcoala.jbnu.ac.kr&style=for-the-badge)](https://coala.jbnu.ac.kr)
 [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 [![Create React App](https://img.shields.io/badge/Create%20React%20App-09D3AC?style=for-the-badge&logo=create-react-app&logoColor=white)](https://create-react-app.dev/)

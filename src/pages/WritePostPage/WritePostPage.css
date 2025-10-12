@@ -1,3 +1,6 @@
+/* WritePostPage.css */
+
+/* 레이아웃 */
 .write-page {
   padding: 24px;
   display: flex;
@@ -24,6 +27,7 @@
   color: #555;
 }
 
+/* 폼 */
 .write-form label {
   display: block;
   margin-top: 12px;
@@ -31,8 +35,7 @@
   font-weight: 600;
 }
 
-.write-form input,
-.write-form textarea {
+.write-form input {
   width: 100%;
   box-sizing: border-box;
   padding: 10px;
@@ -43,16 +46,14 @@
   background: #fafafa;
 }
 
-.write-form textarea {
-  resize: vertical;
-}
-
+/* 에러 */
 .form-error {
   margin-top: 10px;
   color: #b00020;
   font-weight: 600;
 }
 
+/* 액션 */
 .form-actions {
   margin-top: 16px;
   display: flex;
@@ -71,4 +72,170 @@
   background: #4a785e;
   color: #fff;
   border: none;
+}
+
+/* 첨부 파일 영역 */
+.attach-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.attach-hint {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.attach-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.attach-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  color: #374151;
+  max-width: 100%;
+}
+
+.attach-chip__name {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.attach-chip__link {
+  font-size: 12px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.attach-chip__link:hover {
+  text-decoration: underline;
+}
+
+.attach-chip__remove {
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.attach-chip__remove:hover {
+  color: #111827;
+}
+
+/* 이미지 상태 표시 */
+.image-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: -30px;   /* 에디터 아래 공간 살짝 당김 */
+  margin-bottom: 16px;
+  padding: 6px 0 0;
+}
+
+.image-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;      /* gray-200 */
+  background: #f9fafb;            /* gray-50 */
+  color: #6b7280;                 /* gray-500 */
+}
+
+.image-pill.active {
+  border-color: #cce1d7;          /* 연녹 */
+  background: #eef7f2;
+  color: #2f5a45;                 /* 메인 버튼(#4a785e)의 진한톤 */
+}
+
+.image-pill__icon {
+  font-size: 14px;
+  transform: translateY(0.5px);
+}
+
+.image-hint {
+  font-size: 12px;
+  color: #9ca3af;                 /* gray-400 */
+}
+
+/* PostView */
+.post-view {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.post-title {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.post-content {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 이미지 반응형 */
+.ql-editor img,
+.post-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Quill 커스터마이즈 */
+.ql-container .blot-formatter__overlay {
+  border: 1px dashed rgba(0,0,0,0.35);
+}
+
+.ql-container .blot-formatter__overlay .blot-formatter__resize-handle {
+  width: 10px; height: 10px;
+  border: 1px solid #666; background: #fff; box-shadow: 0 0 0 1px #fff;
+  cursor: nwse-resize; z-index: 2;
+}
+
+/* 폰트 픽커 예시 */
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="noto"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="noto"]::before {
+  content: "Noto Sans";
+  font-family: 'Noto Sans', sans-serif;
+}
+.ql-font-noto { font-family: 'Noto Sans', sans-serif; }
+
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="serif"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="serif"]::before {
+  content: "Serif";
+  font-family: serif;
+}
+.ql-font-serif { font-family: serif; }
+
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="mono"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="mono"]::before {
+  content: "Monospace";
+  font-family: monospace;
+}
+.ql-font-mono { font-family: monospace; }
+
+/* 반응형 */
+@media (max-width: 640px) {
+  .write-container { padding: 16px; }
+  .post-view { padding: 12px; }
+  .attach-chip__name { max-width: 160px; }
 }
