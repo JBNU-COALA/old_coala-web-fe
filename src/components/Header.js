@@ -1,11 +1,28 @@
 // src/components/Header/Header.js
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import BaekjoonRanking from './BaekjoonRanking';
 import './Header.css';
 
 export default function Header() {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    // 로그인 상태 확인
+    const token = localStorage.getItem('token');
+    setIsLoggedIn(!!token);
+
+    // localStorage 변경 감지
+    const handleStorageChange = () => {
+      const token = localStorage.getItem('token');
+      setIsLoggedIn(!!token);
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
 
   const toggleMenu = () => {
     setIsOpen(open => !open);
@@ -14,6 +31,14 @@ export default function Header() {
   const navigateTo = (path) => {
     setIsOpen(false);
     navigate(path);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('token_type');
+    localStorage.removeItem('role');
+    setIsLoggedIn(false);
+    navigate('/');
   };
 
   return (
@@ -51,20 +76,34 @@ export default function Header() {
       </nav>
 
       <div className={`auth ${isOpen ? 'open' : ''}`}>
-        <Link
-          to="/login"
-          className="link-button"
-          onClick={() => navigateTo('/login')}
-        >
-          로그인
-        </Link>
-        <Link
-          to="/signup"
-          className="link-button"
-          onClick={() => navigateTo('/signup')}
-        >
-          회원가입
-        </Link>
+        {isLoggedIn ? (
+          <>
+            <BaekjoonRanking />
+            <button
+              className="link-button logout-button"
+              onClick={handleLogout}
+            >
+              로그아웃
+            </button>
+          </>
+        ) : (
+          <>
+            <Link
+              to="/login"
+              className="link-button"
+              onClick={() => navigateTo('/login')}
+            >
+              로그인
+            </Link>
+            <Link
+              to="/signup"
+              className="link-button"
+              onClick={() => navigateTo('/signup')}
+            >
+              회원가입
+            </Link>
+          </>
+        )}
       </div>
     </header>
 );

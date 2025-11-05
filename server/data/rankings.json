@@ -1,0 +1,49 @@
+{
+  "last_updated": "2025-11-05T04:26:02.191Z",
+  "users": [
+    {
+      "email": "student1@jbnu.ac.kr",
+      "baekjoon_id": "koosaga",
+      "tier": "Master",
+      "tier_number": 31,
+      "rating": 3340,
+      "solved": 13938,
+      "class": 10,
+      "updated_at": "2025-11-05T04:26:00.848Z",
+      "rank": 1
+    },
+    {
+      "email": "student2@jbnu.ac.kr",
+      "baekjoon_id": "djm03178",
+      "tier": "Ruby IV",
+      "tier_number": 27,
+      "rating": 2807,
+      "solved": 4928,
+      "class": 9,
+      "updated_at": "2025-11-05T04:26:01.099Z",
+      "rank": 2
+    },
+    {
+      "email": "student5@jbnu.ac.kr",
+      "baekjoon_id": "wider93",
+      "tier": "Ruby V",
+      "tier_number": 26,
+      "rating": 2767,
+      "solved": 2837,
+      "class": 6,
+      "updated_at": "2025-11-05T04:26:02.039Z",
+      "rank": 3
+    },
+    {
+      "email": "student3@jbnu.ac.kr",
+      "baekjoon_id": "jihoon",
+      "tier": "Diamond II",
+      "tier_number": 24,
+      "rating": 2590,
+      "solved": 1326,
+      "class": 8,
+      "updated_at": "2025-11-05T04:26:01.430Z",
+      "rank": 4
+    }
+  ]
+}

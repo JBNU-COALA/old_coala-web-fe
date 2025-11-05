@@ -10,6 +10,7 @@ import BoardPage      from "./pages/BoardPage/BoardPage";
 import ArticleDetail  from "./pages/BoardPage/ArticleDetail"; // 기존 위치 사용 중이면 유지
 import WritePostPage  from "./pages/WritePostPage/WritePostPage";
 import GameHubLayout  from "./pages/GamePage/GameHubLayout";
+import RankingPage    from "./pages/RankingPage/RankingPage";
 // import EditPostPage from "./pages/EditPostPage/EditPostPage"; // 선택: 별도 편집 페이지가 있다면 import
 
 import MemberPage     from "./pages/MemberPage/MemberPage";
@@ -34,6 +35,7 @@ export default function App() {
 
         <Route path="/games"   element={<GameHubLayout />} />
         <Route path="/member" element={<MemberPage />} />
+        <Route path="/ranking" element={<RankingPage />} />
 
         <Route path="*" element={<h2>페이지를 찾을 수 없습니다.</h2>} />
       </Routes>

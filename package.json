@@ -9,7 +9,12 @@
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
+    "axios": "^1.13.2",
+    "cors": "^2.8.5",
     "dompurify": "^3.2.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "node-cron": "^4.2.1",
     "quill": "^2.0.3",
     "quill-image-resize": "^3.0.9",
     "react": "^19.1.0",
@@ -21,6 +26,8 @@
   },
   "scripts": {
     "start": "react-scripts start",
+    "server": "node server/server.js",
+    "dev": "concurrently \"npm start\" \"npm run server\"",
     "build": "react-scripts build",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
@@ -46,6 +53,7 @@
     ]
   },
   "devDependencies": {
+    "concurrently": "^9.2.1",
     "json-server": "^0.17.3",
     "sass": "^1.91.0"
   }

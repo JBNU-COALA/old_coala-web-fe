@@ -24,7 +24,8 @@ export default function MainPage() {
   const cardDefs = [
     { key: "notice", title: "공지사항", path: "/board/notice", keywords: ["공지", "notice"] },
     { key: "qna",    title: "질답게시판", path: "/board/qna", keywords: ["질문", "질답", "qna"] },
-    { key: "free",   title: "자유게시판", path: "/board/free", keywords: ["자유", "free"] }
+    { key: "free",   title: "자유게시판", path: "/board/free", keywords: ["자유", "free"] },
+    { key: "ranking", title: "백준 랭킹", path: "/ranking", keywords: ["랭킹", "ranking"], isCustom: true }
   ];
 
   // 서버에서 받아온 boards, 그리고 각 카드별 posts
@@ -109,9 +110,11 @@ export default function MainPage() {
       }
     };
 
-    // 병렬로 각 카드에 대해 fetch
+    // 병렬로 각 카드에 대해 fetch (isCustom 카드는 제외)
     cardDefs.forEach(c => {
-      fetchPostsForKey(c.key, 5);
+      if (!c.isCustom) {
+        fetchPostsForKey(c.key, 5);
+      }
     });
 
     return () => { cancelled = true; };
@@ -165,7 +168,7 @@ export default function MainPage() {
 
         {/* 카드 섹션: 각 카드에 대해 서버에서 받은 최신 글 렌더 */}
         <section className="card-section">
-          {cardDefs.map(({ key, title, path }) => (
+          {cardDefs.map(({ key, title, path, isCustom }) => (
             <div key={key} className="card">
               <div className="card-header clickable" onClick={() => goToBoard(path)}>
                 <h3>{title}</h3>
@@ -173,22 +176,43 @@ export default function MainPage() {
               </div>
 
               <div className="card-list">
-                {/* loading / error / posts */}
-                {loadingPostsKeys[key] ? (
-                  <div className="card-loading">로딩중...</div>
-                ) : errorPostsKeys[key] ? (
-                  <div className="card-error">{errorPostsKeys[key]}</div>
-                ) : (Array.isArray(postsByKey[key]) && postsByKey[key].length > 0) ? (
-                  <ul>
-                    {postsByKey[key].map(p => (
-                      <li key={p.id} className="card-post" onClick={() => goToPost(key, p.id)}>
-                        <span className="post-title">{p.title}</span>
-                        <span className="post-meta">{p.author ?? p.writer ?? ""} · {new Date(p.createdAt ?? p.createdAt ?? Date.now()).toLocaleDateString()}</span>
-                      </li>
-                    ))}
-                  </ul>
+                {/* 랭킹 카드는 특별 처리 */}
+                {isCustom && key === "ranking" ? (
+                  <div className="ranking-preview">
+                    <div className="ranking-info">
+                      🏆 동아리 회원들의 백준 랭킹을 확인하세요!
+                    </div>
+                    <div className="ranking-stats">
+                      <div className="stat-box">
+                        <div className="stat-label">총 참여자</div>
+                        <div className="stat-value">-</div>
+                      </div>
+                      <div className="stat-box">
+                        <div className="stat-label">평균 티어</div>
+                        <div className="stat-value">-</div>
+                      </div>
+                    </div>
+                  </div>
                 ) : (
-                  <div className="card-empty">등록된 게시글이 없습니다.</div>
+                  <>
+                    {/* loading / error / posts */}
+                    {loadingPostsKeys[key] ? (
+                      <div className="card-loading">로딩중...</div>
+                    ) : errorPostsKeys[key] ? (
+                      <div className="card-error">{errorPostsKeys[key]}</div>
+                    ) : (Array.isArray(postsByKey[key]) && postsByKey[key].length > 0) ? (
+                      <ul>
+                        {postsByKey[key].map(p => (
+                          <li key={p.id} className="card-post" onClick={() => goToPost(key, p.id)}>
+                            <span className="post-title">{p.title}</span>
+                            <span className="post-meta">{p.author ?? p.writer ?? ""} · {new Date(p.createdAt ?? p.createdAt ?? Date.now()).toLocaleDateString()}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <div className="card-empty">등록된 게시글이 없습니다.</div>
+                    )}
+                  </>
                 )}
               </div>
             </div>

@@ -144,6 +144,8 @@ function SignupForm({ onSwitch }) {
     phone_number: "",
     gender: "other",
     age: "",
+    baekjoon_id: "",
+    baekjoon_password: "",
     password: "",
     confirmPassword: ""
   });
@@ -171,6 +173,8 @@ function SignupForm({ onSwitch }) {
         phone_number: form.phone_number,
         gender: form.gender,
         age: parseInt(form.age, 10),
+        baekjoon_id: form.baekjoon_id,
+        baekjoon_password: form.baekjoon_password,
         password: form.password
       };
 
@@ -228,6 +232,12 @@ function SignupForm({ onSwitch }) {
 
       <label>나이</label>
       <input type="number" name="age" value={form.age} onChange={handleChange} placeholder="17" required />
+
+      <label>백준 아이디</label>
+      <input type="text" name="baekjoon_id" value={form.baekjoon_id} onChange={handleChange} placeholder="백준 아이디를 입력하세요" />
+
+      <label>백준 비밀번호</label>
+      <input type="password" name="baekjoon_password" value={form.baekjoon_password} onChange={handleChange} placeholder="백준 비밀번호를 입력하세요" />
 
       <label>비밀번호</label>
       <input type="password" name="password" value={form.password} onChange={handleChange} placeholder="비밀번호를 입력하세요" required />
