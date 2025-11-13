@@ -1,20 +1,33 @@
-// src/components/Header/Header.js
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './Header.css';
 
-export default function Header() {
+interface NavItem {
+  label: string;
+  to: string;
+}
+
+const Header: React.FC = () => {
   const navigate = useNavigate();
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
   const toggleMenu = () => {
-    setIsOpen(open => !open);
+    setIsOpen(prev => !prev);
   };
 
-  const navigateTo = (path) => {
+  const navigateTo = (path: string) => {
     setIsOpen(false);
     navigate(path);
   };
+
+  const navItems: NavItem[] = [
+    { label: '소개', to: '/introduce' },
+    { label: '공지사항', to: '/board/notice' },
+    { label: '질답게시판', to: '/board/qna' },
+    { label: '자유게시판', to: '/board/free' },
+    { label: '게임', to: '/games' },
+    { label: '회원', to: '/member' },
+  ];
 
   return (
     <header className={`header ${isOpen ? 'open' : ''}`}>
@@ -31,14 +44,7 @@ export default function Header() {
       </button>
 
       <nav className={`nav ${isOpen ? 'open' : ''}`}>
-        {[
-          { label: '소개',       to: '/introduce'    },
-          { label: '공지사항',   to: '/board/notice' },
-          { label: '질답게시판', to: '/board/qna'    },
-          { label: '자유게시판', to: '/board/free'   },
-          { label: '게임',       to: '/game'         },
-          { label: '회원',       to: '/member'       },
-        ].map(({ label, to }) => (
+        {navItems.map(({ label, to }) => (
           <Link
             key={to}
             to={to}
@@ -67,5 +73,7 @@ export default function Header() {
         </Link>
       </div>
     </header>
-);
-}
+  );
+};
+
+export default Header;

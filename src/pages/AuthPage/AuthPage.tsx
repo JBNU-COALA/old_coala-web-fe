@@ -1,19 +1,16 @@
-// src/pages/AuthPage/AuthPage.js
-import React, { useState } from "react";
+// src/pages/AuthPage/AuthPage.tsx
+import React, { useState, ChangeEvent, FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import "./AuthPage.css";
 import { authApi } from "../../utils/api";
 
-/**
- * AuthPage using authApi wrapper (src/utils/api.js)
- *
- * Notes:
- * - Set REACT_APP_API_AUTH_BASE in .env to point to the auth server (optional).
- * - authApi will prefix paths with that base. If left empty, it will use relative paths.
- */
 
-export default function AuthPage() {
-  const [mode, setMode] = useState("login");
+type AuthMode = "login" | "signup";
+
+interface AuthPageProps {}
+
+const AuthPage: React.FC<AuthPageProps> = () => {
+  const [mode, setMode] = useState<AuthMode>("login");
   const isSignup = mode === "signup";
 
   return (
@@ -28,72 +25,81 @@ export default function AuthPage() {
       </div>
     </div>
   );
-}
+};
+
+export default AuthPage;
 
 /* ----------------- LoginForm ----------------- */
-function LoginForm({ onSwitch }) {
-  const navigate = useNavigate();
-  const [username, setUsername] = useState(""); // API expects "username"
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
 
-  const handleLogin = async (e) => {
+interface LoginFormProps {
+  onSwitch: () => void;
+}
+
+const LoginForm: React.FC<LoginFormProps> = ({ onSwitch }) => {
+  const navigate = useNavigate();
+  const [username, setUsername] = useState<string>(""); // API expects "username"
+  const [password, setPassword] = useState<string>("");
+  const [error, setError] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
     setLoading(true);
     try {
-      // build form-urlencoded body
       const params = new URLSearchParams();
       params.append("grant_type", "password");
       params.append("username", username);
       params.append("password", password);
 
-      // Use authApi, but we send raw form string -> set rawBody true by providing headers and body string.
-      // Since authApi currently wraps apiFetch, and apiFetch stringifies body by default,
-      // we call authApi with headers that indicate urlencoded and pass raw string (authApi will pass through).
       const { status, data } = await authApi("/api/auth/login", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Accept: "application/json",
+        },
         body: params.toString(),
-        rawBody: true, // if your apiFetch supports it (see utils/api.js); otherwise body string will be sent as-is if headers provided
+        rawBody: true,
       });
 
-      // Expect access_token in response
-      const token = data?.access_token || data?.token || null;
-      const tokenType = data?.token_type || "bearer";
+      const token: string | null =
+        data?.access_token || data?.token || null;
+      const tokenType: string = data?.token_type || "bearer";
 
       if (!token) {
-        // Provide helpful message if server returned something unexpected
-        const msg = data?.message || JSON.stringify(data) || `로그인 실패 (status ${status})`;
+        const msg =
+          data?.message || JSON.stringify(data) || `로그인 실패 (status ${status})`;
         throw new Error(msg || "서버가 토큰을 반환하지 않았습니다.");
       }
 
-      // Save token & token_type
       localStorage.setItem("token", token);
       localStorage.setItem("token_type", tokenType);
 
-      // Try fetching profile (optional, ignore failures)
       try {
         const meRes = await authApi("/api/users/me", { method: "GET" });
         if (meRes && meRes.data) {
-          const me = meRes.data;
-          if (me.role) localStorage.setItem("role", me.role);
-          else if (me.roles && Array.isArray(me.roles) && me.roles.length > 0) localStorage.setItem("role", me.roles[0]);
-          else localStorage.setItem("role", "user");
+          const me = meRes.data as any;
+          if (me.role) {
+            localStorage.setItem("role", me.role);
+          } else if (me.roles && Array.isArray(me.roles) && me.roles.length > 0) {
+            localStorage.setItem("role", me.roles[0]);
+          } else {
+            localStorage.setItem("role", "user");
+          }
         } else {
           localStorage.setItem("role", "user");
         }
-      } catch (err) {
-        // ignore profile fetch errors, set default role
+      } catch {
         localStorage.setItem("role", "user");
       }
 
       navigate("/");
-    } catch (err) {
+    } catch (err: any) {
       console.error("login error:", err);
-      // err might be Error or thrown object from apiFetch — try sensible message
-      const msg = err?.message || (err?.data && JSON.stringify(err.data)) || "로그인 중 오류가 발생했습니다.";
+      const msg =
+        err?.message ||
+        (err?.data && JSON.stringify(err.data)) ||
+        "로그인 중 오류가 발생했습니다.";
       setError(msg);
     } finally {
       setLoading(false);
@@ -110,7 +116,9 @@ function LoginForm({ onSwitch }) {
       <input
         type="text"
         value={username}
-        onChange={(e) => setUsername(e.target.value)}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          setUsername(e.target.value)
+        }
         placeholder="아이디를 입력하세요"
         required
       />
@@ -119,7 +127,9 @@ function LoginForm({ onSwitch }) {
       <input
         type="password"
         value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          setPassword(e.target.value)
+        }
         placeholder="비밀번호를 입력하세요"
         required
       />
@@ -127,17 +137,38 @@ function LoginForm({ onSwitch }) {
       <button type="submit" className="btn primary" disabled={loading}>
         {loading ? "로그인중..." : "로그인"}
       </button>
-      <button type="button" className="btn outline" onClick={onSwitch} disabled={loading}>
+      <button
+        type="button"
+        className="btn outline"
+        onClick={onSwitch}
+        disabled={loading}
+      >
         회원가입 하기
       </button>
     </form>
   );
-}
+};
 
 /* ----------------- SignupForm ----------------- */
-function SignupForm({ onSwitch }) {
+
+interface SignupFormProps {
+  onSwitch: () => void;
+}
+
+interface SignupFormState {
+  email: string;
+  name: string;
+  nickname: string;
+  phone_number: string;
+  gender: "male" | "female" | "other";
+  age: string; // 입력은 문자열
+  password: string;
+  confirmPassword: string;
+}
+
+const SignupForm: React.FC<SignupFormProps> = ({ onSwitch }) => {
   const navigate = useNavigate();
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<SignupFormState>({
     email: "",
     name: "",
     nickname: "",
@@ -145,23 +176,27 @@ function SignupForm({ onSwitch }) {
     gender: "other",
     age: "",
     password: "",
-    confirmPassword: ""
+    confirmPassword: "",
   });
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
 
-  const handleChange = (e) => {
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target;
     setForm((f) => ({ ...f, [name]: value }));
   };
 
-  const handleSignUp = async (e) => {
+  const handleSignUp = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
+
     if (form.password !== form.confirmPassword) {
       setError("비밀번호가 일치하지 않습니다.");
       return;
     }
+
     setLoading(true);
     try {
       const payload = {
@@ -171,29 +206,28 @@ function SignupForm({ onSwitch }) {
         phone_number: form.phone_number,
         gender: form.gender,
         age: parseInt(form.age, 10),
-        password: form.password
+        password: form.password,
       };
 
       const { status, data } = await authApi("/api/users/signup", {
         method: "POST",
-        body: payload
+        body: payload,
       });
 
-      // success codes: 201 or other 2xx
       if (status === 201 || (status >= 200 && status < 300)) {
         alert("회원가입이 완료되었습니다. 로그인 페이지로 이동합니다.");
         navigate("/login");
         return;
       }
 
-      // fallback error message
       throw new Error(data?.message || `회원가입 실패 (status ${status})`);
-    } catch (err) {
+    } catch (err: any) {
       console.error("signup error:", err);
-      // If server returned validation detail array (e.g. 422), try to present it
       let msg = err?.message || "회원가입 중 오류가 발생했습니다.";
       if (err?.data && Array.isArray(err.data?.detail)) {
-        msg = err.data.detail.map(d => d.msg || JSON.stringify(d)).join("; ");
+        msg = err.data.detail
+          .map((d: any) => d.msg || JSON.stringify(d))
+          .join("; ");
       }
       setError(msg);
     } finally {
@@ -208,39 +242,97 @@ function SignupForm({ onSwitch }) {
       <p className="sub-text">코알라 회원가입 페이지</p>
 
       <label>아이디(이메일)</label>
-      <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="example@mail.com" required />
+      <input
+        type="email"
+        name="email"
+        value={form.email}
+        onChange={handleChange}
+        placeholder="example@mail.com"
+        required
+      />
 
       <label>이름</label>
-      <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="이준영" required />
+      <input
+        type="text"
+        name="name"
+        value={form.name}
+        onChange={handleChange}
+        placeholder="이준영"
+        required
+      />
 
       <label>별명</label>
-      <input type="text" name="nickname" value={form.nickname} onChange={handleChange} placeholder="넉살" required />
+      <input
+        type="text"
+        name="nickname"
+        value={form.nickname}
+        onChange={handleChange}
+        placeholder="넉살"
+        required
+      />
 
       <label>전화번호</label>
-      <input type="tel" name="phone_number" value={form.phone_number} onChange={handleChange} placeholder="010-1234-5678" required />
+      <input
+        type="tel"
+        name="phone_number"
+        value={form.phone_number}
+        onChange={handleChange}
+        placeholder="010-1234-5678"
+        required
+      />
 
       <label>성별</label>
-      <select name="gender" value={form.gender} onChange={handleChange}>
+      <select
+        name="gender"
+        value={form.gender}
+        onChange={handleChange}
+      >
         <option value="male">남성</option>
         <option value="female">여성</option>
         <option value="other">기타</option>
       </select>
 
       <label>나이</label>
-      <input type="number" name="age" value={form.age} onChange={handleChange} placeholder="17" required />
+      <input
+        type="number"
+        name="age"
+        value={form.age}
+        onChange={handleChange}
+        placeholder="17"
+        required
+      />
 
       <label>비밀번호</label>
-      <input type="password" name="password" value={form.password} onChange={handleChange} placeholder="비밀번호를 입력하세요" required />
+      <input
+        type="password"
+        name="password"
+        value={form.password}
+        onChange={handleChange}
+        placeholder="비밀번호를 입력하세요"
+        required
+      />
 
       <label>비밀번호 확인</label>
-      <input type="password" name="confirmPassword" value={form.confirmPassword} onChange={handleChange} placeholder="비밀번호를 다시 입력하세요" required />
+      <input
+        type="password"
+        name="confirmPassword"
+        value={form.confirmPassword}
+        onChange={handleChange}
+        placeholder="비밀번호를 다시 입력하세요"
+        required
+      />
 
       <button type="submit" className="btn primary" disabled={loading}>
         {loading ? "생성중..." : "계정 생성"}
       </button>
-      <button type="button" className="btn outline" onClick={onSwitch} disabled={loading}>
+      <button
+        type="button"
+        className="btn outline"
+        onClick={onSwitch}
+        disabled={loading}
+      >
         로그인 하기
       </button>
     </form>
   );
-}
+};

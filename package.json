@@ -41,6 +41,11 @@
     ]
   },
   "devDependencies": {
-    "json-server": "^0.17.3"
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.4",
+    "@types/react-dom": "^19.2.3",
+    "json-server": "^0.17.3",
+    "typescript": "^5.9.3"
   }
 }

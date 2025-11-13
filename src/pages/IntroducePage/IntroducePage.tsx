@@ -1,12 +1,21 @@
+// src/pages/IntroducePage/IntroducePage.tsx
+import React, { useState } from "react";
 import "./IntroducePage.css";
-import React, { useState } from "react"; 
 
-import basePlan  from "../../images/base-plan.png";
-import StandardPlan  from "../../images/standard-plan.png";
-import CorePlan  from "../../images/core-plan.png";
-import PlusPlan  from "../../images/plus-plan.png";
+import basePlan from "../../images/base-plan.png";
+import StandardPlan from "../../images/standard-plan.png";
+import CorePlan from "../../images/core-plan.png";
+import PlusPlan from "../../images/plus-plan.png";
 
-const PLANS = [
+interface Plan {
+  key: string;
+  img: string;
+  title: string;
+  subtitle: string;
+  details: React.ReactNode;
+}
+
+const PLANS: Plan[] = [
   {
     key: "base",
     img: basePlan,
@@ -22,7 +31,7 @@ const PLANS = [
         <p>3~4월: 파이썬 기본 문법 & 연습(백준 10문제/주)</p>
         <p>5~6월: 데이터분석 기초 실습(pandas, numpy)</p>
       </>
-    )
+    ),
   },
   {
     key: "standard",
@@ -37,7 +46,7 @@ const PLANS = [
           <li>진행: Jcloud·Colab 활용 프로젝트</li>
         </ul>
       </>
-    )
+    ),
   },
   {
     key: "core",
@@ -50,10 +59,9 @@ const PLANS = [
           <li>조별 프로젝트 중심 실습</li>
           <li>목표: AWS Academy 등 클라우드 ML 활용</li>
           <li>예시 : 코알라 동아리 홈페이지 제작 </li>
-
         </ul>
       </>
-    )
+    ),
   },
   {
     key: "plus",
@@ -67,14 +75,12 @@ const PLANS = [
           <li>목표: 취업·대학원 준비, 오픈소스 기여</li>
         </ul>
       </>
-    )
-  }
+    ),
+  },
 ];
 
-
-export default function IntroducePage() {
-
-  const [active, setActive] = useState(null); 
+const IntroducePage: React.FC = () => {
+  const [active, setActive] = useState<number | null>(null);
 
   return (
     <div className="introduce-page">
@@ -97,9 +103,7 @@ export default function IntroducePage() {
         </ul>
       </div>
 
-      {/* ───────────────────────────────────────────── 
-         COALA_2025 소개 섹션
-      ────────────────────────────────────────────── */}
+      {/* COALA_2025 소개 섹션 */}
       <div className="coala-section">
         <h2>COALA_2025</h2>
 
@@ -116,19 +120,31 @@ export default function IntroducePage() {
             <li>모집기간: ~ 2025년 9월 15일(월요일)</li>
             <li>
               🏦 문의링크:{" "}
-              <a href="https://open.kakao.com/o/sJTIwj1f" target="_blank" rel="noreferrer">
+              <a
+                href="https://open.kakao.com/o/sJTIwj1f"
+                target="_blank"
+                rel="noreferrer"
+              >
                 ☎️ 문의 오픈채팅
               </a>
             </li>
             <li>
               🥅 지원서:{" "}
-              <a href="https://forms.gle/pQyH8N2NLE6vEjQ17" target="_blank" rel="noreferrer">
+              <a
+                href="https://forms.gle/pQyH8N2NLE6vEjQ17"
+                target="_blank"
+                rel="noreferrer"
+              >
                 🎟️ 2025-2학기 코알라 신입부원 모집
               </a>
             </li>
             <li>
               🎞️ 깃허브:{" "}
-              <a href="https://github.com/COALA-jbnu" target="_blank" rel="noreferrer">
+              <a
+                href="https://github.com/COALA-jbnu"
+                target="_blank"
+                rel="noreferrer"
+              >
                 🥖 COALA-jbnu github
               </a>
             </li>
@@ -138,55 +154,57 @@ export default function IntroducePage() {
 
         <hr />
 
-      <div className="coala-plan">
-        <h3>활동 계획</h3>
-        <div className={`plan-grid ${active !== null ? "has-active" : ""}`}>
-          {PLANS.map((plan, i) => (
+        <div className="coala-plan">
+          <h3>활동 계획</h3>
+          <div className={`plan-grid ${active !== null ? "has-active" : ""}`}>
+            {PLANS.map((plan, i) => (
               <div
                 key={plan.key}
-                className={`plan-card ${plan.key} ${active === i ? "expanded" : ""}`}
+                className={`plan-card ${plan.key} ${
+                  active === i ? "expanded" : ""
+                }`}
                 onClick={() => setActive(active === i ? null : i)}
               >
-              <div className="plan-arrow">➔</div>
-              <img src={plan.img} alt={plan.title} />
-              <div className="plan-label">
-                <strong>{plan.title}</strong>
-                <span>{plan.subtitle}</span>
+                <div className="plan-arrow">➔</div>
+                <img src={plan.img} alt={plan.title} />
+                <div className="plan-label">
+                  <strong>{plan.title}</strong>
+                  <span>{plan.subtitle}</span>
+                </div>
+                {active === i && (
+                  <div className="plan-details">{plan.details}</div>
+                )}
               </div>
-              {active === i && (
-                <div className="plan-details">{plan.details}</div>
-              )}
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
 
-         <div className="awards-section">
-        <h2>🚩 이력</h2>
-        <p className="awards-sub">수상 / 프로젝트</p>
-        <div className="awards-list">
-          <h3>교내</h3>
-          <ul>
-            <li>2022 교내 ACM‑ICPC 금상·은상 수상</li>
-            <li>2023 교내 제1회 Hacking Contest 특별상 수상</li>
-            <li>2024 제2회 오픈소스 해커톤 최우수상 수상</li>
-          </ul>
-          <h3>교외</h3>
-          <ul>
-            <li>2020 ACM‑ICPC 국내 본선 49위</li>
-            <li>2020 에너지 ICT 융합보안 해킹경진대회 대학생부 1위</li>
-            <li>2021 ACM‑ICPC 국내 본선 51위</li>
-            <li>2022 부채널정보분석 경진대회 소장상</li>
-            <li>2022 암호분석 경진대회 특별상 수상</li>
-            <li>2022 지역ICT이노베이션스퀘어 AI코딩 경진대회 최우수상</li>
-            <li>2023 전주ICT이노베이션스퀘어 AI코딩대회 대상(1위)/우수상</li>
-            <li>2023 제11회 전국 K‑해커톤 우수상 수상</li>
-          </ul>
+        <div className="awards-section">
+          <h2>🚩 이력</h2>
+          <p className="awards-sub">수상 / 프로젝트</p>
+          <div className="awards-list">
+            <h3>교내</h3>
+            <ul>
+              <li>2022 교내 ACM-ICPC 금상·은상 수상</li>
+              <li>2023 교내 제1회 Hacking Contest 특별상 수상</li>
+              <li>2024 제2회 오픈소스 해커톤 최우수상 수상</li>
+            </ul>
+            <h3>교외</h3>
+            <ul>
+              <li>2020 ACM-ICPC 국내 본선 49위</li>
+              <li>2020 에너지 ICT 융합보안 해킹경진대회 대학생부 1위</li>
+              <li>2021 ACM-ICPC 국내 본선 51위</li>
+              <li>2022 부채널정보분석 경진대회 소장상</li>
+              <li>2022 암호분석 경진대회 특별상 수상</li>
+              <li>2022 지역ICT이노베이션스퀘어 AI코딩 경진대회 최우수상</li>
+              <li>2023 전주ICT이노베이션스퀘어 AI코딩대회 대상(1위)/우수상</li>
+              <li>2023 제11회 전국 K-해커톤 우수상 수상</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
-      </div>
-  
-    
   );
-}
+};
+
+export default IntroducePage;
