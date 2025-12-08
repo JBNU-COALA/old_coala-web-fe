@@ -46,7 +46,14 @@ const PROBLEM_API_BASE =
 
 const buildProblemApiUrl = (path: string) => {
   if (!PROBLEM_API_BASE) return path;
-  return `${PROBLEM_API_BASE.replace(/\/+$/, "")}${path}`;
+
+  if (path.startsWith("http://") || path.startsWith("https://")) {
+    return path;
+  }
+
+  return `${PROBLEM_API_BASE.replace(/\/+$/, "")}${
+    path.startsWith("/") ? path : `/${path}`
+  }`;
 };
 
 const DIFFICULTY_LABEL: Record<Difficulty, string> = {
