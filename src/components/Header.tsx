@@ -25,6 +25,7 @@ const Header: React.FC = () => {
     { label: '공지사항', to: '/board/notice' },
     { label: '질답게시판', to: '/board/qna' },
     { label: '자유게시판', to: '/board/free' },
+    { label: '문제', to: '/problems' },
     { label: '게임', to: '/games' },
     { label: '회원', to: '/member' },
   ];

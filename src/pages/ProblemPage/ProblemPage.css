@@ -1,0 +1,175 @@
+.problem-page {
+  padding: 40px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #222;
+}
+
+.problem-hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.problem-hero h1 {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.problem-hero .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #888;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.problem-hero .subtitle {
+  margin: 8px 0 0;
+  color: #555;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+}
+
+.search-input,
+.difficulty-select {
+  border: 1px solid #d7d7d7;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 1rem;
+}
+
+.problem-state {
+  background: #f4f6fb;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  margin-top: 16px;
+  color: #333;
+}
+
+.problem-state.error {
+  background: #fff4f4;
+  color: #cc2f2f;
+}
+
+.problem-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.problem-item {
+  background: #fff;
+  border: 1px solid #ececec;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.problem-item:focus,
+.problem-item:hover {
+  border-color: #8fa8ff;
+  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.1);
+  outline: none;
+}
+
+.problem-item-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.problem-item h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #1c1c1c;
+}
+
+.pill {
+  align-self: flex-start;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.pill-easy {
+  background: #2ecc71;
+}
+
+.pill-medium {
+  background: #f1c40f;
+  color: #222;
+}
+
+.pill-hard {
+  background: #e74c3c;
+}
+
+.pill-unknown {
+  background: #8e44ad;
+}
+
+.problem-item-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #777;
+  gap: 12px;
+}
+
+.link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .problem-page {
+    padding: 24px;
+  }
+
+  .problem-item {
+    gap: 12px;
+  }
+
+  .problem-item-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .problem-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filters {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .search-input,
+  .difficulty-select {
+    width: 100%;
+  }
+}

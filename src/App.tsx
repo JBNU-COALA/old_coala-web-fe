@@ -11,6 +11,8 @@ import ArticleDetail from "./pages/BoardPage/ArticleDetail";
 import WritePostPage from "./pages/WritePostPage/WritePostPage";
 import GameHubLayout from "./pages/GamePage/GameHubLayout";
 import MemberPage from "./pages/MemberPage/MemberPage";
+import ProblemPage from "./pages/ProblemPage/ProblemPage";
+import ProblemDetailPage from "./pages/ProblemPage/ProblemDetailPage";
 
 
 const App: React.FC = () => {
@@ -36,6 +38,8 @@ const App: React.FC = () => {
 
         <Route path="/games" element={<GameHubLayout />} />
         <Route path="/member" element={<MemberPage />} />
+        <Route path="/problems" element={<ProblemPage />} />
+        <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
 
         <Route path="*" element={<h2>페이지를 찾을 수 없습니다.</h2>} />
       </Routes>
